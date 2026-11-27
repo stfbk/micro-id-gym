@@ -96,6 +96,10 @@ public final class CheckerTest {
         r = conforming(); ((Map<String, Object>) r.get(5).get("metadata")).remove("Authorization");
         expect(c, r, "missing client authentication header -> field", "field:T4.Authorization");
 
+        r = conforming(); ((Map<String, Object>) r.get(5).get("metadata")).remove("Authorization"); r.get(5).put("anomalous", true);
+        r.get(5).put("anomalies", java.util.Collections.singletonList("missing header Authorization"));
+        expect(c, r, "malformed TokenRequest (credentials in the body) -> matched, malformed, not missing", "malformed:T4", "field:T4.Authorization");
+
         r = conforming(); set(r.get(6), "token_type", "bearer");
         expect(c, r, "token_type compared case-insensitively (RFC 6749, 7.1)");
 

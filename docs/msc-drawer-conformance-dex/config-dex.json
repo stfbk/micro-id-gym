@@ -1,0 +1,32 @@
+{
+  "protocol": "OIDC",
+  "sessionId": "dex",
+  "webapp": "http://localhost:5001",
+  "eventLog": "events.jsonl",
+  "keepAnomalous": true,
+  "defaultSource": "User-Agent",
+  "listeners": { "8081": "User-Agent", "8082": "Client" },
+  "endpoints": [
+    { "actor": "AS", "host": "localhost:5556", "path": "/dex/auth", "methods": ["GET"] },
+    { "actor": "AS", "host": "localhost:5556", "path": "/dex/auth/local", "methods": ["GET"] },
+    { "actor": "AS", "host": "localhost:5556", "path": "/dex/auth/local/login", "methods": ["GET", "POST"] },
+    { "actor": "AS", "host": "localhost:5556", "path": "/dex/approval", "methods": ["GET", "POST"] },
+    { "actor": "AS", "host": "localhost:5556", "path": "/dex/token",
+      "methods": ["POST"], "contentTypes": ["application/x-www-form-urlencoded"], "requiredHeaders": ["Authorization"] },
+    { "actor": "Client", "host": "localhost:5050", "path": "/login", "methods": ["GET"] },
+    { "actor": "Client", "host": "localhost:5050", "path": "/cb", "methods": ["GET"] }
+  ],
+  "labels": [
+    { "label": "AuthRequest",   "generic": "Request",  "path": "/dex/auth", "requiredParams": ["response_type", "client_id", "redirect_uri"] },
+    { "label": "AuthResponse",  "generic": "Response", "path": "/dex/auth/local/login", "requiredParams": ["code"] },
+    { "label": "AuthResponse",  "generic": "Response", "path": "/dex/approval", "requiredParams": ["code"] },
+    { "label": "Callback",      "generic": "Request",  "path": "/cb", "requiredParams": ["code"] },
+    { "label": "TokenRequest",  "generic": "Request",  "path": "/dex/token", "requiredParams": ["grant_type", "code"] },
+    { "label": "TokenResponse", "generic": "Response", "path": "/dex/token", "requiredParams": ["access_token"] },
+    { "label": "LoginInit",     "generic": "Request",  "path": "/login" },
+    { "label": "AuthRedirect",  "generic": "Response", "path": "/login", "requiredParams": ["response_type", "client_id", "redirect_uri"] }
+  ],
+  "metadata": ["response_type", "client_id", "redirect_uri", "scope", "state", "nonce", "code", "iss",
+               "session_state", "grant_type", "access_token", "id_token", "refresh_token", "token_type",
+               "expires_in", "error", "error_description", "Authorization", "Cache-Control", "Pragma"]
+}

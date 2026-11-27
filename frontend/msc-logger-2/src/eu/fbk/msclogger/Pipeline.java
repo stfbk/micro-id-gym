@@ -71,7 +71,7 @@ public final class Pipeline {
         else if (rct.contains("json")) addJson(req, x.requestBody, "json");
         addHeaderMetadata(req, x.requestHeaders);
         req.genericLabel = req.metadata.containsKey("error") ? "Error" : (ep != null && ep.notification ? "Notification" : "Request");
-        finish(req, x.path, anomalies);
+        finish(req, x.path, anomalies, ep != null);
         out.add(req);
 
         if (x.status != 0) {
@@ -94,7 +94,9 @@ public final class Pipeline {
             if (sct.contains("json")) addJson(res, x.responseBody, "json body");
             addHeaderMetadata(res, x.responseHeaders);
             res.genericLabel = (x.status >= 400 || res.metadata.containsKey("error")) ? "Error" : "Response";
-            finish(res, x.path, anomalies);
+            // the response to a malformed request on a known endpoint is a regular response; only the responses
+            // of unknown endpoints are unclassified
+            finish(res, x.path, ep == null ? anomalies : new ArrayList<>(), ep != null);
             out.add(res);
         }
         List<Event> emitted = new ArrayList<>();
@@ -104,8 +106,13 @@ public final class Pipeline {
         return emitted;
     }
 
-    /** Applies the protocol-specific label refinement, or marks the event as anomalous. */
-    private void finish(Event e, String path, List<String> anomalies) {
+    /**
+     * Applies the protocol-specific label refinement and records the anomalies. A message to a known endpoint that
+     * fails relevance filtering keeps its label and is marked as malformed (anomalous, with the reasons), so that the
+     * checker can still recognise the transition; a message to an endpoint that is not in the Endpoint List is
+     * labeled Unclassified.
+     */
+    private void finish(Event e, String path, List<String> anomalies, boolean knownEndpoint) {
         e.label = e.genericLabel;
         for (Config.LabelRule r : cfg.labels) {
             if (!r.generic.equals(e.genericLabel)) continue;
@@ -117,7 +124,7 @@ public final class Pipeline {
         if (!anomalies.isEmpty()) {
             e.anomalous = true;
             e.anomalies.addAll(anomalies);
-            e.label = "Unclassified";
+            if (!knownEndpoint) e.label = "Unclassified";
         }
     }
 

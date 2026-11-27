@@ -1,0 +1,8 @@
+{
+ "_note": "Fixed before running the checker on Dex. The reference model is used unchanged (frozen); its SHA-256 is in model.sha256. Expected deviations follow from the OAuth/OIDC specifications and from what each scenario does; deviations of Dex itself are not anticipated here.",
+ "conforming":         {"desc": "plain login",                                "expected": []},
+ "state-checked":      {"desc": "tampered state, Client rejects",             "expected": ["constraint:C3", "missing:T4", "missing:T5", "unexpected:Error"]},
+ "csrf":               {"desc": "tampered state, Client accepts",             "expected": ["constraint:C3", "constraint:C7"]},
+ "redirect-strict":    {"desc": "unregistered redirect_uri, Dex rejects",     "expected": ["constraint:C1", "missing:T2", "missing:T3", "missing:T4", "missing:T5", "unexpected:Error"]},
+ "client-secret-post": {"desc": "client credentials in the body (Dex accepts client_secret_post)", "expected": ["field:T4.Authorization", "malformed:T4"]}
+}

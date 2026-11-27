@@ -42,16 +42,17 @@ public final class PipelineTest {
         check(ev.get(1).label.equals("TokenResponse") && "Bearer".equals(ev.get(1).metadata.get("token_type")[0]), "TokenResponse with token_type from the JSON body");
         check("no-store".equals(ev.get(1).metadata.get("Cache-Control")[0]), "Cache-Control header extracted");
 
-        // Token request without client authentication: retained, but anomalous
+        // Token request without client authentication: keeps its label, marked as malformed
         ev = p.process(new HttpExchange("8082", 4, b("POST /token HTTP/1.1\nHost: localhost:8080\nContent-Type: application/x-www-form-urlencoded\nContent-Length: 37\n\ngrant_type=authorization_code&code=C1"),
                 b("HTTP/1.1 401 Unauthorized\nContent-Type: application/json\n\n{\"error\":\"unauthorized_client\"}"), "localhost:8080"));
-        check(ev.get(0).anomalous && ev.get(0).label.equals("Unclassified") && ev.get(0).anomalies.get(0).contains("Authorization"), "missing required header -> retained as anomalous");
+        check(ev.get(0).anomalous && ev.get(0).label.equals("TokenRequest") && ev.get(0).anomalies.get(0).contains("Authorization"), "missing required header -> labeled TokenRequest, marked malformed");
+        check(!ev.get(1).anomalous, "response to a malformed request on a known endpoint is not anomalous");
         check(ev.get(1).genericLabel.equals("Error"), "401 with error field -> Error");
 
         // Request to an endpoint of a known actor that is not in the Endpoint List
         ev = p.process(new HttpExchange("8081", 5, b("GET /logout HTTP/1.1\nHost: localhost:8080\n\n"),
                 b("HTTP/1.1 200 OK\n\n"), "localhost:8080"));
-        check(ev.size() == 2 && ev.get(0).anomalous, "unlisted endpoint of a known actor -> retained as anomalous");
+        check(ev.size() == 2 && ev.get(0).anomalous && ev.get(0).label.equals("Unclassified") && ev.get(1).label.equals("Unclassified"), "unlisted endpoint of a known actor -> retained as Unclassified, anomalous");
 
         // Unrelated host and static resources are discarded
         check(p.process(new HttpExchange("8081", 6, b("GET /x HTTP/1.1\nHost: example.org\n\n"), b("HTTP/1.1 200 OK\n\n"), "example.org")).isEmpty(), "unrelated host discarded");

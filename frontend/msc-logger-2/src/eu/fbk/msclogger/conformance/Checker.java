@@ -17,9 +17,10 @@ import java.util.Map;
  *
  * Checks: (i) completeness, every reference transition is matched by an observed event; (ii) order preservation,
  * matched events occur in the reference order; (iii) absence of unauthorized transitions, every observed event is
- * matched, auxiliary, or reported (unknown label, duplicate, wrong actor pair, anomalous, error); (iv) field
- * constraints, required fields, expected values and locations on each matched transition, plus single- and
- * cross-event constraints.
+ * matched, auxiliary, or reported (unknown label, duplicate, wrong actor pair, unclassified anomalous event, error);
+ * (iv) field constraints, required fields, expected values and locations on each matched transition, plus single-
+ * and cross-event constraints. A labeled event that failed relevance filtering (e.g. a token request without the
+ * expected client authentication header) is matched to its transition and reported as malformed, not as missing.
  *
  * Matching is linear: each observed event is matched to the first not yet matched reference transition with the
  * same label. Branching, loops and concurrency are not supported.
@@ -79,7 +80,11 @@ public final class Checker {
             Map<String, Object> e = events.get(i);
             String label = String.valueOf(e.get("label"));
             String where = "event " + (i + 1) + " (" + label + ", " + e.get("src") + " -> " + e.get("dst") + ")";
-            if (Boolean.TRUE.equals(e.get("anomalous"))) {
+            boolean anomalous = Boolean.TRUE.equals(e.get("anomalous"));
+            boolean modelLabel = false;
+            for (Map<String, Object> tr : transitions) if (tr.get("label").equals(label)) modelLabel = true;
+            if (anomalous && !modelLabel && !auxiliary.contains(label)) {
+                // unknown endpoint, or a message that could not be labeled: an unauthorized transition
                 v.add(new Violation("unexpected:anomalous", "unauthorized", where + " failed relevance filtering: " + e.get("anomalies")));
                 continue;
             }
@@ -99,6 +104,9 @@ public final class Checker {
                 }
                 matched[t] = e;
                 observedOrder.add(t);
+                if (anomalous)        // the transition occurred, but its message is malformed
+                    v.add(new Violation("malformed:" + tr.get("id"), "fields", where + " matches " + tr.get("id")
+                            + " but failed relevance filtering: " + e.get("anomalies")));
             } else if (knownLabel) {
                 v.add(new Violation("unexpected:duplicate:" + label, "unauthorized", where + " repeats a transition already matched"));
             } else if (!auxiliary.contains(label)) {

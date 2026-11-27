@@ -1,0 +1,117 @@
+{
+ "conforming-1": [],
+ "conforming-2": [],
+ "conforming-3": [],
+ "conforming-4": [],
+ "conforming-5": [],
+ "state-checked-1": [
+  "constraint:C3",
+  "missing:T4",
+  "missing:T5",
+  "unexpected:Error"
+ ],
+ "state-checked-2": [
+  "constraint:C3",
+  "missing:T4",
+  "missing:T5",
+  "unexpected:Error"
+ ],
+ "state-checked-3": [
+  "constraint:C3",
+  "missing:T4",
+  "missing:T5",
+  "unexpected:Error"
+ ],
+ "state-checked-4": [
+  "constraint:C3",
+  "missing:T4",
+  "missing:T5",
+  "unexpected:Error"
+ ],
+ "state-checked-5": [
+  "constraint:C3",
+  "missing:T4",
+  "missing:T5",
+  "unexpected:Error"
+ ],
+ "csrf-1": [
+  "constraint:C3",
+  "constraint:C7"
+ ],
+ "csrf-2": [
+  "constraint:C3",
+  "constraint:C7"
+ ],
+ "csrf-3": [
+  "constraint:C3",
+  "constraint:C7"
+ ],
+ "csrf-4": [
+  "constraint:C3",
+  "constraint:C7"
+ ],
+ "csrf-5": [
+  "constraint:C3",
+  "constraint:C7"
+ ],
+ "redirect-strict-1": [
+  "constraint:C1",
+  "missing:T2",
+  "missing:T3",
+  "missing:T4",
+  "missing:T5",
+  "unexpected:Error"
+ ],
+ "redirect-strict-2": [
+  "constraint:C1",
+  "missing:T2",
+  "missing:T3",
+  "missing:T4",
+  "missing:T5",
+  "unexpected:Error"
+ ],
+ "redirect-strict-3": [
+  "constraint:C1",
+  "missing:T2",
+  "missing:T3",
+  "missing:T4",
+  "missing:T5",
+  "unexpected:Error"
+ ],
+ "redirect-strict-4": [
+  "constraint:C1",
+  "missing:T2",
+  "missing:T3",
+  "missing:T4",
+  "missing:T5",
+  "unexpected:Error"
+ ],
+ "redirect-strict-5": [
+  "constraint:C1",
+  "missing:T2",
+  "missing:T3",
+  "missing:T4",
+  "missing:T5",
+  "unexpected:Error"
+ ],
+ "client-secret-post-1": [
+  "field:T4.Authorization",
+  "malformed:T4"
+ ],
+ "client-secret-post-2": [
+  "field:T4.Authorization",
+  "malformed:T4"
+ ],
+ "client-secret-post-3": [
+  "field:T4.Authorization",
+  "malformed:T4"
+ ],
+ "client-secret-post-4": [
+  "field:T4.Authorization",
+  "malformed:T4"
+ ],
+ "client-secret-post-5": [
+  "field:T4.Authorization",
+  "malformed:T4"
+ ]
+}
