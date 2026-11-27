@@ -1,0 +1,123 @@
+== Accuracy by tool (answered questions) ==
+       tool   correct.n correct.correct correct.acc
+1 MSCDrawer 342.0000000     262.0000000   0.7660819
+2       ZAP 378.0000000     236.0000000   0.6243386
+
+== Accuracy by tool and system ==
+       tool system   correct
+1 MSCDrawer     S1 0.8095238
+2       ZAP     S1 0.6444444
+3 MSCDrawer     S2 0.7124183
+4       ZAP     S2 0.6060606
+
+== Main model: answered questions (Table in the paper) ==
+            estimate     se     OR OR_low OR_high      p
+(Intercept)   1.2627 0.3786 3.5349 1.6830  7.4241 0.0009
+toolZAP      -0.7953 0.2050 0.4514 0.3021  0.6747 0.0001
+systemS2     -0.5002 0.2026 0.6064 0.4077  0.9020 0.0136
+lab2          0.0574 0.2028 1.0591 0.7117  1.5759 0.7772
+question2     0.5193 0.3872 1.6809 0.7869  3.5905 0.1799
+question3    -1.8710 0.3951 0.1540 0.0710  0.3340 0.0000
+question4     1.4425 0.4315 4.2311 1.8162  9.8571 0.0008
+question5     0.6812 0.3927 1.9762 0.9153  4.2667 0.0828
+question6     1.3330 0.4244 3.7926 1.6507  8.7137 0.0017
+question7     1.0333 0.4078 2.8104 1.2638  6.2496 0.0113
+question8     1.0333 0.4078 2.8104 1.2638  6.2496 0.0113
+question9     0.0000 0.3753 1.0000 0.4793  2.0866 1.0000
+Random intercept SD (participant): 1.211 
+
+== Tool x System interaction (likelihood-ratio test) ==
+Data: d
+Models:
+m_obs: correct ~ tool + system + lab + question + (1 | participant)
+m_obs_i: correct ~ tool * system + lab + question + (1 | participant)
+        npar    AIC    BIC  logLik -2*log(L)  Chisq Df Pr(>Chisq)
+m_obs     13 738.79 798.33 -356.40    712.79                     
+m_obs_i   14 740.45 804.56 -356.23    712.45 0.3436  1     0.5578
+
+== Sensitivity: unanswered questions of the 4 missing sessions counted as wrong ==
+            estimate     se     OR OR_low OR_high      p
+(Intercept)   1.2449 0.3977 3.4725 1.5926  7.5716 0.0017
+toolZAP      -0.4859 0.1973 0.6151 0.4178  0.9056 0.0138
+systemS2     -0.6953 0.1946 0.4989 0.3407  0.7306 0.0004
+lab2         -0.2523 0.1968 0.7770 0.5283  1.1427 0.1998
+question2     0.5066 0.3822 1.6596 0.7847  3.5098 0.1850
+question3    -1.8924 0.3971 0.1507 0.0692  0.3282 0.0000
+question4     1.3645 0.4153 3.9139 1.7342  8.8333 0.0010
+question5     0.6617 0.3865 1.9380 0.9087  4.1333 0.0869
+question6     1.2669 0.4103 3.5497 1.5883  7.9331 0.0020
+question7     0.9930 0.3980 2.6994 1.2372  5.8895 0.0126
+question8     0.9930 0.3980 2.6994 1.2372  5.8895 0.0126
+question9     0.0000 0.3727 1.0000 0.4816  2.0762 1.0000
+Random intercept SD (participant): 1.436 
+
+== Robustness variants (effect of Tool) ==
+Item (Question x System):
+  OR.Estimate  low.Estimate high.Estimate    p.Pr(>|z|) 
+       0.4335        0.2873        0.6541        0.0001 
+Data: d
+Models:
+m_obs: correct ~ tool + system + lab + question + (1 | participant)
+m_items: correct ~ tool + lab + item + (1 | participant)
+        npar    AIC    BIC  logLik -2*log(L)  Chisq Df Pr(>Chisq)    
+m_obs     13 738.79 798.33 -356.40    712.79                         
+m_items   21 720.03 816.19 -339.01    678.03 34.768  8  2.947e-05 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+With date:
+  OR.Estimate  low.Estimate high.Estimate    p.Pr(>|z|) 
+       0.4510        0.3019        0.6736        0.0001 
+Data: d
+Models:
+m_obs: correct ~ tool + system + lab + question + (1 | participant)
+m_date: correct ~ tool + system + lab + question + date + (1 | participant)
+       npar    AIC    BIC  logLik -2*log(L)  Chisq Df Pr(>Chisq)
+m_obs    13 738.79 798.33 -356.40    712.79                     
+m_date   14 738.73 802.84 -355.37    710.73 2.0629  1     0.1509
+Session random intercept (participant:tool), Laplace approximation:
+  OR.Estimate  low.Estimate high.Estimate    p.Pr(>|z|) 
+       0.4496        0.2976        0.6792        0.0001 
+ Groups           Name        Std.Dev.
+ participant:tool (Intercept) 0.16487 
+ participant      (Intercept) 1.19363 
+Random slope (1 + tool | participant), Laplace approximation:
+  OR.Estimate  low.Estimate high.Estimate    p.Pr(>|z|) 
+       0.4620        0.2994        0.7130        0.0005 
+ Groups      Name        Std.Dev. Corr  
+ participant (Intercept) 1.13622        
+             toolZAP     0.21435  0.431 
+Without sessions with Internet consultation:
+  OR.Estimate  low.Estimate high.Estimate    p.Pr(>|z|) 
+       0.4575        0.2971        0.7045        0.0004 
+
+== Per-participant check: Wilcoxon signed-rank on paired scores ==
+paired participants: 38  better/worse/equal with MSC Drawer: 20 5 13  mean difference: 1.05 
+
+	Exact Wilcoxon Signed-Rank Test
+
+data:  y by x (pos, neg) 
+	 stratified by block
+Z = 3.0769, p-value = 0.001424
+alternative hypothesis: true mu is not equal to 0
+
+
+== Feedback questionnaire (answers 4-5 counted as Yes for Q1, Q2) ==
+       tool  n Q1_yes Q2_yes Q4_yes
+1 MSCDrawer 37     32     19      3
+2       ZAP 37     32     10      3
+Q5_more_useful :
+
+MSCDrawer       ZAP 
+       32         4 
+Q6a_more_intuitive :
+
+MSCDrawer       ZAP 
+       32         4 
+Q6b_more_difficult :
+
+MSCDrawer       ZAP 
+        5        31 
+Q7_would_use :
+
+     Both     Maybe MSCDrawer        No      None       Yes       ZAP 
+       16         6         4         1         1         4         4 

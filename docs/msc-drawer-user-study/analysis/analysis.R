@@ -19,8 +19,14 @@ cat("\n== Accuracy by tool and system ==\n")
 print(aggregate(correct ~ tool + system, obs, mean))
 
 fit_glmm <- function(d, formula) {
+  # adaptive Gauss-Hermite quadrature: only for a single scalar random intercept
   glmer(formula, data = d, family = binomial, nAGQ = 20,
         control = glmerControl(optimizer = "bobyqa"))
+}
+fit_laplace <- function(d, formula) {
+  # models with a random slope or several random terms: Laplace approximation (nAGQ = 1)
+  glmer(formula, data = d, family = binomial,
+        control = glmerControl(optimizer = "bobyqa", optCtrl = list(maxfun = 1e5)))
 }
 report <- function(m) {
   co <- summary(m)$coefficients
@@ -28,49 +34,56 @@ report <- function(m) {
   out <- data.frame(estimate = co[, 1], se = co[, 2], OR = exp(co[, 1]),
                     OR_low = exp(ci[, 1]), OR_high = exp(ci[, 2]), p = co[, 4])
   print(round(out, 4))
-  cat("Random intercept SD (participant):",
-      round(attr(VarCorr(m)$participant, "stddev"), 3), "\n")
+  print(VarCorr(m), comp = c("Std.Dev.", "Variance"))
+  cat("singular fit:", isSingular(m), "\n")
 }
-
-f_main  <- correct ~ tool + system + lab + question + (1 | participant)
-f_inter <- correct ~ tool * system + lab + question + (1 | participant)
-
-cat("\n== Main model: answered questions (Table in the paper) ==\n")
-m_obs <- fit_glmm(obs, f_main)
-report(m_obs)
-
-cat("\n== Tool x System interaction (likelihood-ratio test) ==\n")
-m_obs_i <- fit_glmm(obs, f_inter)
-print(anova(m_obs, m_obs_i))
-
-cat("\n== Sensitivity: unanswered questions of the 4 missing sessions counted as wrong ==\n")
-itt <- ans
-itt$correct[is.na(itt$correct)] <- 0
-m_itt <- fit_glmm(itt, f_main)
-report(m_itt)
-
-cat("\n== Robustness variants (effect of Tool) ==\n")
-obs$item <- interaction(obs$question, obs$system)
-obs$date <- factor(obs$date)
 tool_row <- function(m) {
   co <- summary(m)$coefficients["toolZAP", ]
   c(OR = exp(co[1]), low = exp(co[1] - 1.96 * co[2]), high = exp(co[1] + 1.96 * co[2]), p = co[4])
 }
-m_items <- fit_glmm(obs, correct ~ tool + lab + item + (1 | participant))
-cat("Item (Question x System):\n"); print(round(tool_row(m_items), 4)); print(anova(m_obs, m_items))
-m_date <- fit_glmm(obs, correct ~ tool + system + lab + question + date + (1 | participant))
-cat("With date:\n"); print(round(tool_row(m_date), 4)); print(anova(m_obs, m_date))
-# Models with more than one random-effects term only support the Laplace approximation (nAGQ = 1)
-m_sess <- glmer(correct ~ tool + system + lab + question + (1 | participant) + (1 | participant:tool), data = obs,
-                family = binomial, control = glmerControl(optimizer = "bobyqa"))
-cat("Session random intercept (participant:tool), Laplace approximation:\n"); print(round(tool_row(m_sess), 4)); print(VarCorr(m_sess))
-# Random slope for Tool (correlated); nAGQ > 1 is not available with more than one random effect term
-m_slope <- glmer(correct ~ tool + system + lab + question + (1 + tool | participant), data = obs,
-                 family = binomial, control = glmerControl(optimizer = "bobyqa"))
-cat("Random slope (1 + tool | participant), Laplace approximation:\n"); print(round(tool_row(m_slope), 4)); print(VarCorr(m_slope))
-# keep sessions without a questionnaire (consulted_internet = NA); drop only those with a reported consultation
-m_noint <- fit_glmm(subset(obs, is.na(consulted_internet) | consulted_internet != 1), f_main)
-cat("Without sessions with Internet consultation:\n"); print(round(tool_row(m_noint), 4))
+
+obs$item <- interaction(obs$question, obs$system)   # 18 items: questions 5-9 differ between the systems
+obs$date <- factor(obs$date)
+
+# Main model: Item (Question x System) as fixed effect, Tool varying within participants (random slope)
+f_main <- correct ~ tool + lab + item + (1 + tool | participant)
+
+cat("\n== Main model: Item + random slope for Tool, answered questions (Laplace) ==\n")
+m_main <- fit_laplace(obs, f_main)
+report(m_main)
+
+cat("\n== Does the random slope improve on the random intercept? (likelihood-ratio test, Laplace) ==\n")
+m_int_lap <- fit_laplace(obs, correct ~ tool + lab + item + (1 | participant))
+print(anova(m_int_lap, m_main))
+
+cat("\n== Item vs. Question + System (random intercept, AGQ 20) ==\n")
+m_qs  <- fit_glmm(obs, correct ~ tool + system + lab + question + (1 | participant))
+m_it  <- fit_glmm(obs, correct ~ tool + lab + item + (1 | participant))
+print(anova(m_qs, m_it))
+
+cat("\n== Tool x System interaction on the main model ==\n")
+m_inter <- fit_laplace(obs, correct ~ tool * system + lab + item + (1 + tool | participant))
+print(anova(m_main, m_inter))
+
+cat("\n== Variants (effect of Tool) ==\n")
+itt <- ans; itt$correct[is.na(itt$correct)] <- 0
+itt$item <- interaction(itt$question, itt$system)
+rows <- list(
+  "Main model" = m_main,
+  "Missing sessions counted as wrong" = fit_laplace(itt, f_main),
+  "Without sessions with Internet consultation" =
+    fit_laplace(subset(obs, is.na(consulted_internet) | consulted_internet != 1), f_main),
+  "With date of the experiment" = fit_laplace(obs, correct ~ tool + lab + item + date + (1 + tool | participant)),
+  "Random intercept only (AGQ 20)" = m_it,
+  "Question and System instead of Item, random intercept (AGQ 20)" = m_qs,
+  "Question and System instead of Item, random slope" =
+    fit_laplace(obs, correct ~ tool + system + lab + question + (1 + tool | participant)),
+  "Session random intercept instead of slope" =
+    fit_laplace(obs, correct ~ tool + lab + item + (1 | participant) + (1 | participant:tool))
+)
+for (k in names(rows)) { cat(sprintf("%-70s", k)); print(round(tool_row(rows[[k]]), 4)) }
+cat("n answers (ITT):", nrow(itt), " without Internet:", nrow(subset(obs, is.na(consulted_internet) | consulted_internet != 1)), "\n")
+cat("date LRT:\n"); print(anova(m_main, rows[["With date of the experiment"]]))
 
 cat("\n== Per-participant check: Wilcoxon signed-rank on paired scores ==\n")
 ses <- read.csv("data/sessions.csv", stringsAsFactors = FALSE)

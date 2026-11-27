@@ -1,10 +1,12 @@
 # Replication package — MSC Drawer vs. ZAP controlled user study
 
 Data and analysis scripts for the controlled user study in
-*MSC Drawer: Visual Support for Inspecting Identity Management Protocol Traces — A Controlled User Study*.
+*MSC Drawer: Visual and Automated Conformance Analysis of Identity Management Protocol Traces*.
 
 The study was run at the University of Trento on 27 November and 17 December 2019 with 42 students.
 A preliminary summary appeared in Bisegna et al., ETAA 2020.
+
+Participation was voluntary. All participants gave their informed consent, which covered the public release of the anonymized data. The data contain no names or e-mail addresses: participants are identified only as P01–P42.
 
 ## Design
 
@@ -46,11 +48,11 @@ All participants are identified by pseudonymous IDs (`P01`–`P42`). E-mail addr
 
 ## Analysis (`analysis/`)
 
-- `analysis.R` reproduces the results reported in the paper. It needs R with `lme4`; `coin` is optional and enables the exact Wilcoxon test. It computes:
+- `analysis.R` reproduces the results reported in the paper (output in `analysis_output.txt`). It needs R with `lme4`; `coin` is optional and enables the exact Wilcoxon test. It computes:
   - accuracies by tool and by tool × system;
-  - the mixed-effects logistic regression `correct ~ tool + system + lab + question + (1 | participant)` with odds ratios and 95% CIs;
-  - the likelihood-ratio test for Tool × System;
-  - the sensitivity analysis with the 36 unanswered questions counted as wrong;
+  - the **main model** `correct ~ tool + lab + item + (1 + tool | participant)`, where `item` is the 18-level Question × System factor, fitted with the Laplace approximation (the only one `lme4` offers for a random slope), with odds ratios and 95% Wald CIs;
+  - likelihood-ratio tests: random slope vs. random intercept, Item vs. separate Question and System, Tool × System interaction, date of the experiment;
+  - the variants of the robustness table (unanswered questions counted as wrong, without Internet consultation, with date, random intercept only with 20-point adaptive quadrature, Question + System, session random intercept);
   - the per-participant Wilcoxon signed-rank test;
   - the feedback counts.
 
@@ -60,24 +62,18 @@ All participants are identified by pseudonymous IDs (`P01`–`P42`). E-mail addr
   Rscript analysis/analysis.R
   ```
 
-- `glmm_check.py` is an independent implementation of the same model in plain Python 3, with no third-party packages. It uses maximum likelihood with 20-point Gauss–Hermite quadrature. Run it from this folder:
+- `glmm_check.py` and `robustness_check.py` are an independent implementation in plain Python 3, with no third-party packages, of the **random-intercept** models (maximum likelihood with 20-point Gauss–Hermite quadrature). They reproduce the random-intercept variants of the robustness table; they do not implement the random slope of the main model.
 
   ```
-  python3 analysis/glmm_check.py        # answered questions
-  python3 analysis/glmm_check.py itt    # unanswered counted as wrong
-  ```
-
-- `robustness_check.py` fits the robustness variants reported in the paper, also in plain Python. The `session` variant takes a few minutes.
-
-  ```
-  python3 analysis/robustness_check.py main        # same as glmm_check.py
+  python3 analysis/glmm_check.py                   # Question + System, random intercept
+  python3 analysis/glmm_check.py itt               # unanswered counted as wrong
+  python3 analysis/robustness_check.py items       # Item, random intercept
   python3 analysis/robustness_check.py date        # + date of the experiment
-  python3 analysis/robustness_check.py items       # 18-level item (Question x System)
-  python3 analysis/robustness_check.py session     # + random intercept per participant x tool
+  python3 analysis/robustness_check.py session     # + random intercept per participant x tool (a few minutes)
   python3 analysis/robustness_check.py nointernet  # without the 6 sessions with Internet consultation
   ```
 
-  `analysis.R` also fits the correlated random slope `(1 + tool | participant)` with the Laplace approximation, which the Python scripts do not implement.
+- `analysis_v1_question_system.R` and `analysis_output_v1.txt` are the previous version of the analysis, whose main model had separate Question and System factors and a random intercept only.
 
 ## Questions (identical wording for all groups, except where noted)
 
