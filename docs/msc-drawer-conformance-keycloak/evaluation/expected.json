@@ -1,0 +1,2511 @@
+{
+ "evaluation/traces/base-01__none.jsonl": {
+  "base": "base-01",
+  "operator": "none",
+  "category": "conforming",
+  "expected": []
+ },
+ "evaluation/traces/base-01__delete-T1.jsonl": {
+  "base": "base-01",
+  "operator": "delete-T1",
+  "category": "missing message",
+  "expected": [
+   "missing:T1"
+  ]
+ },
+ "evaluation/traces/base-01__delete-T2.jsonl": {
+  "base": "base-01",
+  "operator": "delete-T2",
+  "category": "missing message",
+  "expected": [
+   "missing:T2"
+  ]
+ },
+ "evaluation/traces/base-01__delete-T3.jsonl": {
+  "base": "base-01",
+  "operator": "delete-T3",
+  "category": "missing message",
+  "expected": [
+   "missing:T3"
+  ]
+ },
+ "evaluation/traces/base-01__delete-T4.jsonl": {
+  "base": "base-01",
+  "operator": "delete-T4",
+  "category": "missing message",
+  "expected": [
+   "missing:T4"
+  ]
+ },
+ "evaluation/traces/base-01__delete-T5.jsonl": {
+  "base": "base-01",
+  "operator": "delete-T5",
+  "category": "missing message",
+  "expected": [
+   "missing:T5"
+  ]
+ },
+ "evaluation/traces/base-01__swap-T1-T2.jsonl": {
+  "base": "base-01",
+  "operator": "swap-T1-T2",
+  "category": "wrong order",
+  "expected": [
+   "order:T1<T2"
+  ]
+ },
+ "evaluation/traces/base-01__swap-T2-T3.jsonl": {
+  "base": "base-01",
+  "operator": "swap-T2-T3",
+  "category": "wrong order",
+  "expected": [
+   "order:T2<T3"
+  ]
+ },
+ "evaluation/traces/base-01__swap-T3-T4.jsonl": {
+  "base": "base-01",
+  "operator": "swap-T3-T4",
+  "category": "wrong order",
+  "expected": [
+   "order:T3<T4"
+  ]
+ },
+ "evaluation/traces/base-01__swap-T4-T5.jsonl": {
+  "base": "base-01",
+  "operator": "swap-T4-T5",
+  "category": "wrong order",
+  "expected": [
+   "order:T4<T5"
+  ]
+ },
+ "evaluation/traces/base-01__replay-T3.jsonl": {
+  "base": "base-01",
+  "operator": "replay-T3",
+  "category": "extra message",
+  "expected": [
+   "unexpected:duplicate:Callback"
+  ]
+ },
+ "evaluation/traces/base-01__replay-T4.jsonl": {
+  "base": "base-01",
+  "operator": "replay-T4",
+  "category": "extra message",
+  "expected": [
+   "unexpected:duplicate:TokenRequest"
+  ]
+ },
+ "evaluation/traces/base-01__insert-error.jsonl": {
+  "base": "base-01",
+  "operator": "insert-error",
+  "category": "extra message",
+  "expected": [
+   "unexpected:Error"
+  ]
+ },
+ "evaluation/traces/base-01__insert-anomalous.jsonl": {
+  "base": "base-01",
+  "operator": "insert-anomalous",
+  "category": "extra message",
+  "expected": [
+   "unexpected:anomalous"
+  ]
+ },
+ "evaluation/traces/base-01__tamper-T3-state.jsonl": {
+  "base": "base-01",
+  "operator": "tamper-T3-state",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C3",
+   "constraint:C7"
+  ]
+ },
+ "evaluation/traces/base-01__tamper-T2-state.jsonl": {
+  "base": "base-01",
+  "operator": "tamper-T2-state",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C2"
+  ]
+ },
+ "evaluation/traces/base-01__tamper-T1-redirect.jsonl": {
+  "base": "base-01",
+  "operator": "tamper-T1-redirect",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C1",
+   "constraint:C6"
+  ]
+ },
+ "evaluation/traces/base-01__tamper-T4-redirect.jsonl": {
+  "base": "base-01",
+  "operator": "tamper-T4-redirect",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C6"
+  ]
+ },
+ "evaluation/traces/base-01__tamper-T3-code.jsonl": {
+  "base": "base-01",
+  "operator": "tamper-T3-code",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C4",
+   "constraint:C5"
+  ]
+ },
+ "evaluation/traces/base-01__tamper-T4-code.jsonl": {
+  "base": "base-01",
+  "operator": "tamper-T4-code",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C5"
+  ]
+ },
+ "evaluation/traces/base-01__tamper-T1-response_type.jsonl": {
+  "base": "base-01",
+  "operator": "tamper-T1-response_type",
+  "category": "wrong value",
+  "expected": [
+   "value:T1.response_type"
+  ]
+ },
+ "evaluation/traces/base-01__tamper-T5-token_type.jsonl": {
+  "base": "base-01",
+  "operator": "tamper-T5-token_type",
+  "category": "wrong value",
+  "expected": [
+   "value:T5.token_type"
+  ]
+ },
+ "evaluation/traces/base-01__tamper-T5-cache.jsonl": {
+  "base": "base-01",
+  "operator": "tamper-T5-cache",
+  "category": "wrong value",
+  "expected": [
+   "value:T5.Cache-Control"
+  ]
+ },
+ "evaluation/traces/base-01__drop-T5-pragma.jsonl": {
+  "base": "base-01",
+  "operator": "drop-T5-pragma",
+  "category": "missing field",
+  "expected": [
+   "field:T5.Pragma"
+  ]
+ },
+ "evaluation/traces/base-01__drop-T1-state.jsonl": {
+  "base": "base-01",
+  "operator": "drop-T1-state",
+  "category": "missing field",
+  "expected": [
+   "field:T1.state"
+  ]
+ },
+ "evaluation/traces/base-01__drop-T4-authorization.jsonl": {
+  "base": "base-01",
+  "operator": "drop-T4-authorization",
+  "category": "missing field",
+  "expected": [
+   "field:T4.Authorization"
+  ]
+ },
+ "evaluation/traces/base-01__drop-T5-id_token.jsonl": {
+  "base": "base-01",
+  "operator": "drop-T5-id_token",
+  "category": "missing field",
+  "expected": [
+   "field:T5.id_token"
+  ]
+ },
+ "evaluation/traces/base-01__move-T4-code-query.jsonl": {
+  "base": "base-01",
+  "operator": "move-T4-code-query",
+  "category": "wrong location",
+  "expected": [
+   "location:T4.code"
+  ]
+ },
+ "evaluation/traces/base-02__none.jsonl": {
+  "base": "base-02",
+  "operator": "none",
+  "category": "conforming",
+  "expected": []
+ },
+ "evaluation/traces/base-02__delete-T1.jsonl": {
+  "base": "base-02",
+  "operator": "delete-T1",
+  "category": "missing message",
+  "expected": [
+   "missing:T1"
+  ]
+ },
+ "evaluation/traces/base-02__delete-T2.jsonl": {
+  "base": "base-02",
+  "operator": "delete-T2",
+  "category": "missing message",
+  "expected": [
+   "missing:T2"
+  ]
+ },
+ "evaluation/traces/base-02__delete-T3.jsonl": {
+  "base": "base-02",
+  "operator": "delete-T3",
+  "category": "missing message",
+  "expected": [
+   "missing:T3"
+  ]
+ },
+ "evaluation/traces/base-02__delete-T4.jsonl": {
+  "base": "base-02",
+  "operator": "delete-T4",
+  "category": "missing message",
+  "expected": [
+   "missing:T4"
+  ]
+ },
+ "evaluation/traces/base-02__delete-T5.jsonl": {
+  "base": "base-02",
+  "operator": "delete-T5",
+  "category": "missing message",
+  "expected": [
+   "missing:T5"
+  ]
+ },
+ "evaluation/traces/base-02__swap-T1-T2.jsonl": {
+  "base": "base-02",
+  "operator": "swap-T1-T2",
+  "category": "wrong order",
+  "expected": [
+   "order:T1<T2"
+  ]
+ },
+ "evaluation/traces/base-02__swap-T2-T3.jsonl": {
+  "base": "base-02",
+  "operator": "swap-T2-T3",
+  "category": "wrong order",
+  "expected": [
+   "order:T2<T3"
+  ]
+ },
+ "evaluation/traces/base-02__swap-T3-T4.jsonl": {
+  "base": "base-02",
+  "operator": "swap-T3-T4",
+  "category": "wrong order",
+  "expected": [
+   "order:T3<T4"
+  ]
+ },
+ "evaluation/traces/base-02__swap-T4-T5.jsonl": {
+  "base": "base-02",
+  "operator": "swap-T4-T5",
+  "category": "wrong order",
+  "expected": [
+   "order:T4<T5"
+  ]
+ },
+ "evaluation/traces/base-02__replay-T3.jsonl": {
+  "base": "base-02",
+  "operator": "replay-T3",
+  "category": "extra message",
+  "expected": [
+   "unexpected:duplicate:Callback"
+  ]
+ },
+ "evaluation/traces/base-02__replay-T4.jsonl": {
+  "base": "base-02",
+  "operator": "replay-T4",
+  "category": "extra message",
+  "expected": [
+   "unexpected:duplicate:TokenRequest"
+  ]
+ },
+ "evaluation/traces/base-02__insert-error.jsonl": {
+  "base": "base-02",
+  "operator": "insert-error",
+  "category": "extra message",
+  "expected": [
+   "unexpected:Error"
+  ]
+ },
+ "evaluation/traces/base-02__insert-anomalous.jsonl": {
+  "base": "base-02",
+  "operator": "insert-anomalous",
+  "category": "extra message",
+  "expected": [
+   "unexpected:anomalous"
+  ]
+ },
+ "evaluation/traces/base-02__tamper-T3-state.jsonl": {
+  "base": "base-02",
+  "operator": "tamper-T3-state",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C3",
+   "constraint:C7"
+  ]
+ },
+ "evaluation/traces/base-02__tamper-T2-state.jsonl": {
+  "base": "base-02",
+  "operator": "tamper-T2-state",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C2"
+  ]
+ },
+ "evaluation/traces/base-02__tamper-T1-redirect.jsonl": {
+  "base": "base-02",
+  "operator": "tamper-T1-redirect",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C1",
+   "constraint:C6"
+  ]
+ },
+ "evaluation/traces/base-02__tamper-T4-redirect.jsonl": {
+  "base": "base-02",
+  "operator": "tamper-T4-redirect",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C6"
+  ]
+ },
+ "evaluation/traces/base-02__tamper-T3-code.jsonl": {
+  "base": "base-02",
+  "operator": "tamper-T3-code",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C4",
+   "constraint:C5"
+  ]
+ },
+ "evaluation/traces/base-02__tamper-T4-code.jsonl": {
+  "base": "base-02",
+  "operator": "tamper-T4-code",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C5"
+  ]
+ },
+ "evaluation/traces/base-02__tamper-T1-response_type.jsonl": {
+  "base": "base-02",
+  "operator": "tamper-T1-response_type",
+  "category": "wrong value",
+  "expected": [
+   "value:T1.response_type"
+  ]
+ },
+ "evaluation/traces/base-02__tamper-T5-token_type.jsonl": {
+  "base": "base-02",
+  "operator": "tamper-T5-token_type",
+  "category": "wrong value",
+  "expected": [
+   "value:T5.token_type"
+  ]
+ },
+ "evaluation/traces/base-02__tamper-T5-cache.jsonl": {
+  "base": "base-02",
+  "operator": "tamper-T5-cache",
+  "category": "wrong value",
+  "expected": [
+   "value:T5.Cache-Control"
+  ]
+ },
+ "evaluation/traces/base-02__drop-T5-pragma.jsonl": {
+  "base": "base-02",
+  "operator": "drop-T5-pragma",
+  "category": "missing field",
+  "expected": [
+   "field:T5.Pragma"
+  ]
+ },
+ "evaluation/traces/base-02__drop-T1-state.jsonl": {
+  "base": "base-02",
+  "operator": "drop-T1-state",
+  "category": "missing field",
+  "expected": [
+   "field:T1.state"
+  ]
+ },
+ "evaluation/traces/base-02__drop-T4-authorization.jsonl": {
+  "base": "base-02",
+  "operator": "drop-T4-authorization",
+  "category": "missing field",
+  "expected": [
+   "field:T4.Authorization"
+  ]
+ },
+ "evaluation/traces/base-02__drop-T5-id_token.jsonl": {
+  "base": "base-02",
+  "operator": "drop-T5-id_token",
+  "category": "missing field",
+  "expected": [
+   "field:T5.id_token"
+  ]
+ },
+ "evaluation/traces/base-02__move-T4-code-query.jsonl": {
+  "base": "base-02",
+  "operator": "move-T4-code-query",
+  "category": "wrong location",
+  "expected": [
+   "location:T4.code"
+  ]
+ },
+ "evaluation/traces/base-03__none.jsonl": {
+  "base": "base-03",
+  "operator": "none",
+  "category": "conforming",
+  "expected": []
+ },
+ "evaluation/traces/base-03__delete-T1.jsonl": {
+  "base": "base-03",
+  "operator": "delete-T1",
+  "category": "missing message",
+  "expected": [
+   "missing:T1"
+  ]
+ },
+ "evaluation/traces/base-03__delete-T2.jsonl": {
+  "base": "base-03",
+  "operator": "delete-T2",
+  "category": "missing message",
+  "expected": [
+   "missing:T2"
+  ]
+ },
+ "evaluation/traces/base-03__delete-T3.jsonl": {
+  "base": "base-03",
+  "operator": "delete-T3",
+  "category": "missing message",
+  "expected": [
+   "missing:T3"
+  ]
+ },
+ "evaluation/traces/base-03__delete-T4.jsonl": {
+  "base": "base-03",
+  "operator": "delete-T4",
+  "category": "missing message",
+  "expected": [
+   "missing:T4"
+  ]
+ },
+ "evaluation/traces/base-03__delete-T5.jsonl": {
+  "base": "base-03",
+  "operator": "delete-T5",
+  "category": "missing message",
+  "expected": [
+   "missing:T5"
+  ]
+ },
+ "evaluation/traces/base-03__swap-T1-T2.jsonl": {
+  "base": "base-03",
+  "operator": "swap-T1-T2",
+  "category": "wrong order",
+  "expected": [
+   "order:T1<T2"
+  ]
+ },
+ "evaluation/traces/base-03__swap-T2-T3.jsonl": {
+  "base": "base-03",
+  "operator": "swap-T2-T3",
+  "category": "wrong order",
+  "expected": [
+   "order:T2<T3"
+  ]
+ },
+ "evaluation/traces/base-03__swap-T3-T4.jsonl": {
+  "base": "base-03",
+  "operator": "swap-T3-T4",
+  "category": "wrong order",
+  "expected": [
+   "order:T3<T4"
+  ]
+ },
+ "evaluation/traces/base-03__swap-T4-T5.jsonl": {
+  "base": "base-03",
+  "operator": "swap-T4-T5",
+  "category": "wrong order",
+  "expected": [
+   "order:T4<T5"
+  ]
+ },
+ "evaluation/traces/base-03__replay-T3.jsonl": {
+  "base": "base-03",
+  "operator": "replay-T3",
+  "category": "extra message",
+  "expected": [
+   "unexpected:duplicate:Callback"
+  ]
+ },
+ "evaluation/traces/base-03__replay-T4.jsonl": {
+  "base": "base-03",
+  "operator": "replay-T4",
+  "category": "extra message",
+  "expected": [
+   "unexpected:duplicate:TokenRequest"
+  ]
+ },
+ "evaluation/traces/base-03__insert-error.jsonl": {
+  "base": "base-03",
+  "operator": "insert-error",
+  "category": "extra message",
+  "expected": [
+   "unexpected:Error"
+  ]
+ },
+ "evaluation/traces/base-03__insert-anomalous.jsonl": {
+  "base": "base-03",
+  "operator": "insert-anomalous",
+  "category": "extra message",
+  "expected": [
+   "unexpected:anomalous"
+  ]
+ },
+ "evaluation/traces/base-03__tamper-T3-state.jsonl": {
+  "base": "base-03",
+  "operator": "tamper-T3-state",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C3",
+   "constraint:C7"
+  ]
+ },
+ "evaluation/traces/base-03__tamper-T2-state.jsonl": {
+  "base": "base-03",
+  "operator": "tamper-T2-state",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C2"
+  ]
+ },
+ "evaluation/traces/base-03__tamper-T1-redirect.jsonl": {
+  "base": "base-03",
+  "operator": "tamper-T1-redirect",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C1",
+   "constraint:C6"
+  ]
+ },
+ "evaluation/traces/base-03__tamper-T4-redirect.jsonl": {
+  "base": "base-03",
+  "operator": "tamper-T4-redirect",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C6"
+  ]
+ },
+ "evaluation/traces/base-03__tamper-T3-code.jsonl": {
+  "base": "base-03",
+  "operator": "tamper-T3-code",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C4",
+   "constraint:C5"
+  ]
+ },
+ "evaluation/traces/base-03__tamper-T4-code.jsonl": {
+  "base": "base-03",
+  "operator": "tamper-T4-code",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C5"
+  ]
+ },
+ "evaluation/traces/base-03__tamper-T1-response_type.jsonl": {
+  "base": "base-03",
+  "operator": "tamper-T1-response_type",
+  "category": "wrong value",
+  "expected": [
+   "value:T1.response_type"
+  ]
+ },
+ "evaluation/traces/base-03__tamper-T5-token_type.jsonl": {
+  "base": "base-03",
+  "operator": "tamper-T5-token_type",
+  "category": "wrong value",
+  "expected": [
+   "value:T5.token_type"
+  ]
+ },
+ "evaluation/traces/base-03__tamper-T5-cache.jsonl": {
+  "base": "base-03",
+  "operator": "tamper-T5-cache",
+  "category": "wrong value",
+  "expected": [
+   "value:T5.Cache-Control"
+  ]
+ },
+ "evaluation/traces/base-03__drop-T5-pragma.jsonl": {
+  "base": "base-03",
+  "operator": "drop-T5-pragma",
+  "category": "missing field",
+  "expected": [
+   "field:T5.Pragma"
+  ]
+ },
+ "evaluation/traces/base-03__drop-T1-state.jsonl": {
+  "base": "base-03",
+  "operator": "drop-T1-state",
+  "category": "missing field",
+  "expected": [
+   "field:T1.state"
+  ]
+ },
+ "evaluation/traces/base-03__drop-T4-authorization.jsonl": {
+  "base": "base-03",
+  "operator": "drop-T4-authorization",
+  "category": "missing field",
+  "expected": [
+   "field:T4.Authorization"
+  ]
+ },
+ "evaluation/traces/base-03__drop-T5-id_token.jsonl": {
+  "base": "base-03",
+  "operator": "drop-T5-id_token",
+  "category": "missing field",
+  "expected": [
+   "field:T5.id_token"
+  ]
+ },
+ "evaluation/traces/base-03__move-T4-code-query.jsonl": {
+  "base": "base-03",
+  "operator": "move-T4-code-query",
+  "category": "wrong location",
+  "expected": [
+   "location:T4.code"
+  ]
+ },
+ "evaluation/traces/base-04__none.jsonl": {
+  "base": "base-04",
+  "operator": "none",
+  "category": "conforming",
+  "expected": []
+ },
+ "evaluation/traces/base-04__delete-T1.jsonl": {
+  "base": "base-04",
+  "operator": "delete-T1",
+  "category": "missing message",
+  "expected": [
+   "missing:T1"
+  ]
+ },
+ "evaluation/traces/base-04__delete-T2.jsonl": {
+  "base": "base-04",
+  "operator": "delete-T2",
+  "category": "missing message",
+  "expected": [
+   "missing:T2"
+  ]
+ },
+ "evaluation/traces/base-04__delete-T3.jsonl": {
+  "base": "base-04",
+  "operator": "delete-T3",
+  "category": "missing message",
+  "expected": [
+   "missing:T3"
+  ]
+ },
+ "evaluation/traces/base-04__delete-T4.jsonl": {
+  "base": "base-04",
+  "operator": "delete-T4",
+  "category": "missing message",
+  "expected": [
+   "missing:T4"
+  ]
+ },
+ "evaluation/traces/base-04__delete-T5.jsonl": {
+  "base": "base-04",
+  "operator": "delete-T5",
+  "category": "missing message",
+  "expected": [
+   "missing:T5"
+  ]
+ },
+ "evaluation/traces/base-04__swap-T1-T2.jsonl": {
+  "base": "base-04",
+  "operator": "swap-T1-T2",
+  "category": "wrong order",
+  "expected": [
+   "order:T1<T2"
+  ]
+ },
+ "evaluation/traces/base-04__swap-T2-T3.jsonl": {
+  "base": "base-04",
+  "operator": "swap-T2-T3",
+  "category": "wrong order",
+  "expected": [
+   "order:T2<T3"
+  ]
+ },
+ "evaluation/traces/base-04__swap-T3-T4.jsonl": {
+  "base": "base-04",
+  "operator": "swap-T3-T4",
+  "category": "wrong order",
+  "expected": [
+   "order:T3<T4"
+  ]
+ },
+ "evaluation/traces/base-04__swap-T4-T5.jsonl": {
+  "base": "base-04",
+  "operator": "swap-T4-T5",
+  "category": "wrong order",
+  "expected": [
+   "order:T4<T5"
+  ]
+ },
+ "evaluation/traces/base-04__replay-T3.jsonl": {
+  "base": "base-04",
+  "operator": "replay-T3",
+  "category": "extra message",
+  "expected": [
+   "unexpected:duplicate:Callback"
+  ]
+ },
+ "evaluation/traces/base-04__replay-T4.jsonl": {
+  "base": "base-04",
+  "operator": "replay-T4",
+  "category": "extra message",
+  "expected": [
+   "unexpected:duplicate:TokenRequest"
+  ]
+ },
+ "evaluation/traces/base-04__insert-error.jsonl": {
+  "base": "base-04",
+  "operator": "insert-error",
+  "category": "extra message",
+  "expected": [
+   "unexpected:Error"
+  ]
+ },
+ "evaluation/traces/base-04__insert-anomalous.jsonl": {
+  "base": "base-04",
+  "operator": "insert-anomalous",
+  "category": "extra message",
+  "expected": [
+   "unexpected:anomalous"
+  ]
+ },
+ "evaluation/traces/base-04__tamper-T3-state.jsonl": {
+  "base": "base-04",
+  "operator": "tamper-T3-state",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C3",
+   "constraint:C7"
+  ]
+ },
+ "evaluation/traces/base-04__tamper-T2-state.jsonl": {
+  "base": "base-04",
+  "operator": "tamper-T2-state",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C2"
+  ]
+ },
+ "evaluation/traces/base-04__tamper-T1-redirect.jsonl": {
+  "base": "base-04",
+  "operator": "tamper-T1-redirect",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C1",
+   "constraint:C6"
+  ]
+ },
+ "evaluation/traces/base-04__tamper-T4-redirect.jsonl": {
+  "base": "base-04",
+  "operator": "tamper-T4-redirect",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C6"
+  ]
+ },
+ "evaluation/traces/base-04__tamper-T3-code.jsonl": {
+  "base": "base-04",
+  "operator": "tamper-T3-code",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C4",
+   "constraint:C5"
+  ]
+ },
+ "evaluation/traces/base-04__tamper-T4-code.jsonl": {
+  "base": "base-04",
+  "operator": "tamper-T4-code",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C5"
+  ]
+ },
+ "evaluation/traces/base-04__tamper-T1-response_type.jsonl": {
+  "base": "base-04",
+  "operator": "tamper-T1-response_type",
+  "category": "wrong value",
+  "expected": [
+   "value:T1.response_type"
+  ]
+ },
+ "evaluation/traces/base-04__tamper-T5-token_type.jsonl": {
+  "base": "base-04",
+  "operator": "tamper-T5-token_type",
+  "category": "wrong value",
+  "expected": [
+   "value:T5.token_type"
+  ]
+ },
+ "evaluation/traces/base-04__tamper-T5-cache.jsonl": {
+  "base": "base-04",
+  "operator": "tamper-T5-cache",
+  "category": "wrong value",
+  "expected": [
+   "value:T5.Cache-Control"
+  ]
+ },
+ "evaluation/traces/base-04__drop-T5-pragma.jsonl": {
+  "base": "base-04",
+  "operator": "drop-T5-pragma",
+  "category": "missing field",
+  "expected": [
+   "field:T5.Pragma"
+  ]
+ },
+ "evaluation/traces/base-04__drop-T1-state.jsonl": {
+  "base": "base-04",
+  "operator": "drop-T1-state",
+  "category": "missing field",
+  "expected": [
+   "field:T1.state"
+  ]
+ },
+ "evaluation/traces/base-04__drop-T4-authorization.jsonl": {
+  "base": "base-04",
+  "operator": "drop-T4-authorization",
+  "category": "missing field",
+  "expected": [
+   "field:T4.Authorization"
+  ]
+ },
+ "evaluation/traces/base-04__drop-T5-id_token.jsonl": {
+  "base": "base-04",
+  "operator": "drop-T5-id_token",
+  "category": "missing field",
+  "expected": [
+   "field:T5.id_token"
+  ]
+ },
+ "evaluation/traces/base-04__move-T4-code-query.jsonl": {
+  "base": "base-04",
+  "operator": "move-T4-code-query",
+  "category": "wrong location",
+  "expected": [
+   "location:T4.code"
+  ]
+ },
+ "evaluation/traces/base-05__none.jsonl": {
+  "base": "base-05",
+  "operator": "none",
+  "category": "conforming",
+  "expected": []
+ },
+ "evaluation/traces/base-05__delete-T1.jsonl": {
+  "base": "base-05",
+  "operator": "delete-T1",
+  "category": "missing message",
+  "expected": [
+   "missing:T1"
+  ]
+ },
+ "evaluation/traces/base-05__delete-T2.jsonl": {
+  "base": "base-05",
+  "operator": "delete-T2",
+  "category": "missing message",
+  "expected": [
+   "missing:T2"
+  ]
+ },
+ "evaluation/traces/base-05__delete-T3.jsonl": {
+  "base": "base-05",
+  "operator": "delete-T3",
+  "category": "missing message",
+  "expected": [
+   "missing:T3"
+  ]
+ },
+ "evaluation/traces/base-05__delete-T4.jsonl": {
+  "base": "base-05",
+  "operator": "delete-T4",
+  "category": "missing message",
+  "expected": [
+   "missing:T4"
+  ]
+ },
+ "evaluation/traces/base-05__delete-T5.jsonl": {
+  "base": "base-05",
+  "operator": "delete-T5",
+  "category": "missing message",
+  "expected": [
+   "missing:T5"
+  ]
+ },
+ "evaluation/traces/base-05__swap-T1-T2.jsonl": {
+  "base": "base-05",
+  "operator": "swap-T1-T2",
+  "category": "wrong order",
+  "expected": [
+   "order:T1<T2"
+  ]
+ },
+ "evaluation/traces/base-05__swap-T2-T3.jsonl": {
+  "base": "base-05",
+  "operator": "swap-T2-T3",
+  "category": "wrong order",
+  "expected": [
+   "order:T2<T3"
+  ]
+ },
+ "evaluation/traces/base-05__swap-T3-T4.jsonl": {
+  "base": "base-05",
+  "operator": "swap-T3-T4",
+  "category": "wrong order",
+  "expected": [
+   "order:T3<T4"
+  ]
+ },
+ "evaluation/traces/base-05__swap-T4-T5.jsonl": {
+  "base": "base-05",
+  "operator": "swap-T4-T5",
+  "category": "wrong order",
+  "expected": [
+   "order:T4<T5"
+  ]
+ },
+ "evaluation/traces/base-05__replay-T3.jsonl": {
+  "base": "base-05",
+  "operator": "replay-T3",
+  "category": "extra message",
+  "expected": [
+   "unexpected:duplicate:Callback"
+  ]
+ },
+ "evaluation/traces/base-05__replay-T4.jsonl": {
+  "base": "base-05",
+  "operator": "replay-T4",
+  "category": "extra message",
+  "expected": [
+   "unexpected:duplicate:TokenRequest"
+  ]
+ },
+ "evaluation/traces/base-05__insert-error.jsonl": {
+  "base": "base-05",
+  "operator": "insert-error",
+  "category": "extra message",
+  "expected": [
+   "unexpected:Error"
+  ]
+ },
+ "evaluation/traces/base-05__insert-anomalous.jsonl": {
+  "base": "base-05",
+  "operator": "insert-anomalous",
+  "category": "extra message",
+  "expected": [
+   "unexpected:anomalous"
+  ]
+ },
+ "evaluation/traces/base-05__tamper-T3-state.jsonl": {
+  "base": "base-05",
+  "operator": "tamper-T3-state",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C3",
+   "constraint:C7"
+  ]
+ },
+ "evaluation/traces/base-05__tamper-T2-state.jsonl": {
+  "base": "base-05",
+  "operator": "tamper-T2-state",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C2"
+  ]
+ },
+ "evaluation/traces/base-05__tamper-T1-redirect.jsonl": {
+  "base": "base-05",
+  "operator": "tamper-T1-redirect",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C1",
+   "constraint:C6"
+  ]
+ },
+ "evaluation/traces/base-05__tamper-T4-redirect.jsonl": {
+  "base": "base-05",
+  "operator": "tamper-T4-redirect",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C6"
+  ]
+ },
+ "evaluation/traces/base-05__tamper-T3-code.jsonl": {
+  "base": "base-05",
+  "operator": "tamper-T3-code",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C4",
+   "constraint:C5"
+  ]
+ },
+ "evaluation/traces/base-05__tamper-T4-code.jsonl": {
+  "base": "base-05",
+  "operator": "tamper-T4-code",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C5"
+  ]
+ },
+ "evaluation/traces/base-05__tamper-T1-response_type.jsonl": {
+  "base": "base-05",
+  "operator": "tamper-T1-response_type",
+  "category": "wrong value",
+  "expected": [
+   "value:T1.response_type"
+  ]
+ },
+ "evaluation/traces/base-05__tamper-T5-token_type.jsonl": {
+  "base": "base-05",
+  "operator": "tamper-T5-token_type",
+  "category": "wrong value",
+  "expected": [
+   "value:T5.token_type"
+  ]
+ },
+ "evaluation/traces/base-05__tamper-T5-cache.jsonl": {
+  "base": "base-05",
+  "operator": "tamper-T5-cache",
+  "category": "wrong value",
+  "expected": [
+   "value:T5.Cache-Control"
+  ]
+ },
+ "evaluation/traces/base-05__drop-T5-pragma.jsonl": {
+  "base": "base-05",
+  "operator": "drop-T5-pragma",
+  "category": "missing field",
+  "expected": [
+   "field:T5.Pragma"
+  ]
+ },
+ "evaluation/traces/base-05__drop-T1-state.jsonl": {
+  "base": "base-05",
+  "operator": "drop-T1-state",
+  "category": "missing field",
+  "expected": [
+   "field:T1.state"
+  ]
+ },
+ "evaluation/traces/base-05__drop-T4-authorization.jsonl": {
+  "base": "base-05",
+  "operator": "drop-T4-authorization",
+  "category": "missing field",
+  "expected": [
+   "field:T4.Authorization"
+  ]
+ },
+ "evaluation/traces/base-05__drop-T5-id_token.jsonl": {
+  "base": "base-05",
+  "operator": "drop-T5-id_token",
+  "category": "missing field",
+  "expected": [
+   "field:T5.id_token"
+  ]
+ },
+ "evaluation/traces/base-05__move-T4-code-query.jsonl": {
+  "base": "base-05",
+  "operator": "move-T4-code-query",
+  "category": "wrong location",
+  "expected": [
+   "location:T4.code"
+  ]
+ },
+ "evaluation/traces/base-06__none.jsonl": {
+  "base": "base-06",
+  "operator": "none",
+  "category": "conforming",
+  "expected": []
+ },
+ "evaluation/traces/base-06__delete-T1.jsonl": {
+  "base": "base-06",
+  "operator": "delete-T1",
+  "category": "missing message",
+  "expected": [
+   "missing:T1"
+  ]
+ },
+ "evaluation/traces/base-06__delete-T2.jsonl": {
+  "base": "base-06",
+  "operator": "delete-T2",
+  "category": "missing message",
+  "expected": [
+   "missing:T2"
+  ]
+ },
+ "evaluation/traces/base-06__delete-T3.jsonl": {
+  "base": "base-06",
+  "operator": "delete-T3",
+  "category": "missing message",
+  "expected": [
+   "missing:T3"
+  ]
+ },
+ "evaluation/traces/base-06__delete-T4.jsonl": {
+  "base": "base-06",
+  "operator": "delete-T4",
+  "category": "missing message",
+  "expected": [
+   "missing:T4"
+  ]
+ },
+ "evaluation/traces/base-06__delete-T5.jsonl": {
+  "base": "base-06",
+  "operator": "delete-T5",
+  "category": "missing message",
+  "expected": [
+   "missing:T5"
+  ]
+ },
+ "evaluation/traces/base-06__swap-T1-T2.jsonl": {
+  "base": "base-06",
+  "operator": "swap-T1-T2",
+  "category": "wrong order",
+  "expected": [
+   "order:T1<T2"
+  ]
+ },
+ "evaluation/traces/base-06__swap-T2-T3.jsonl": {
+  "base": "base-06",
+  "operator": "swap-T2-T3",
+  "category": "wrong order",
+  "expected": [
+   "order:T2<T3"
+  ]
+ },
+ "evaluation/traces/base-06__swap-T3-T4.jsonl": {
+  "base": "base-06",
+  "operator": "swap-T3-T4",
+  "category": "wrong order",
+  "expected": [
+   "order:T3<T4"
+  ]
+ },
+ "evaluation/traces/base-06__swap-T4-T5.jsonl": {
+  "base": "base-06",
+  "operator": "swap-T4-T5",
+  "category": "wrong order",
+  "expected": [
+   "order:T4<T5"
+  ]
+ },
+ "evaluation/traces/base-06__replay-T3.jsonl": {
+  "base": "base-06",
+  "operator": "replay-T3",
+  "category": "extra message",
+  "expected": [
+   "unexpected:duplicate:Callback"
+  ]
+ },
+ "evaluation/traces/base-06__replay-T4.jsonl": {
+  "base": "base-06",
+  "operator": "replay-T4",
+  "category": "extra message",
+  "expected": [
+   "unexpected:duplicate:TokenRequest"
+  ]
+ },
+ "evaluation/traces/base-06__insert-error.jsonl": {
+  "base": "base-06",
+  "operator": "insert-error",
+  "category": "extra message",
+  "expected": [
+   "unexpected:Error"
+  ]
+ },
+ "evaluation/traces/base-06__insert-anomalous.jsonl": {
+  "base": "base-06",
+  "operator": "insert-anomalous",
+  "category": "extra message",
+  "expected": [
+   "unexpected:anomalous"
+  ]
+ },
+ "evaluation/traces/base-06__tamper-T3-state.jsonl": {
+  "base": "base-06",
+  "operator": "tamper-T3-state",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C3",
+   "constraint:C7"
+  ]
+ },
+ "evaluation/traces/base-06__tamper-T2-state.jsonl": {
+  "base": "base-06",
+  "operator": "tamper-T2-state",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C2"
+  ]
+ },
+ "evaluation/traces/base-06__tamper-T1-redirect.jsonl": {
+  "base": "base-06",
+  "operator": "tamper-T1-redirect",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C1",
+   "constraint:C6"
+  ]
+ },
+ "evaluation/traces/base-06__tamper-T4-redirect.jsonl": {
+  "base": "base-06",
+  "operator": "tamper-T4-redirect",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C6"
+  ]
+ },
+ "evaluation/traces/base-06__tamper-T3-code.jsonl": {
+  "base": "base-06",
+  "operator": "tamper-T3-code",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C4",
+   "constraint:C5"
+  ]
+ },
+ "evaluation/traces/base-06__tamper-T4-code.jsonl": {
+  "base": "base-06",
+  "operator": "tamper-T4-code",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C5"
+  ]
+ },
+ "evaluation/traces/base-06__tamper-T1-response_type.jsonl": {
+  "base": "base-06",
+  "operator": "tamper-T1-response_type",
+  "category": "wrong value",
+  "expected": [
+   "value:T1.response_type"
+  ]
+ },
+ "evaluation/traces/base-06__tamper-T5-token_type.jsonl": {
+  "base": "base-06",
+  "operator": "tamper-T5-token_type",
+  "category": "wrong value",
+  "expected": [
+   "value:T5.token_type"
+  ]
+ },
+ "evaluation/traces/base-06__tamper-T5-cache.jsonl": {
+  "base": "base-06",
+  "operator": "tamper-T5-cache",
+  "category": "wrong value",
+  "expected": [
+   "value:T5.Cache-Control"
+  ]
+ },
+ "evaluation/traces/base-06__drop-T5-pragma.jsonl": {
+  "base": "base-06",
+  "operator": "drop-T5-pragma",
+  "category": "missing field",
+  "expected": [
+   "field:T5.Pragma"
+  ]
+ },
+ "evaluation/traces/base-06__drop-T1-state.jsonl": {
+  "base": "base-06",
+  "operator": "drop-T1-state",
+  "category": "missing field",
+  "expected": [
+   "field:T1.state"
+  ]
+ },
+ "evaluation/traces/base-06__drop-T4-authorization.jsonl": {
+  "base": "base-06",
+  "operator": "drop-T4-authorization",
+  "category": "missing field",
+  "expected": [
+   "field:T4.Authorization"
+  ]
+ },
+ "evaluation/traces/base-06__drop-T5-id_token.jsonl": {
+  "base": "base-06",
+  "operator": "drop-T5-id_token",
+  "category": "missing field",
+  "expected": [
+   "field:T5.id_token"
+  ]
+ },
+ "evaluation/traces/base-06__move-T4-code-query.jsonl": {
+  "base": "base-06",
+  "operator": "move-T4-code-query",
+  "category": "wrong location",
+  "expected": [
+   "location:T4.code"
+  ]
+ },
+ "evaluation/traces/base-07__none.jsonl": {
+  "base": "base-07",
+  "operator": "none",
+  "category": "conforming",
+  "expected": []
+ },
+ "evaluation/traces/base-07__delete-T1.jsonl": {
+  "base": "base-07",
+  "operator": "delete-T1",
+  "category": "missing message",
+  "expected": [
+   "missing:T1"
+  ]
+ },
+ "evaluation/traces/base-07__delete-T2.jsonl": {
+  "base": "base-07",
+  "operator": "delete-T2",
+  "category": "missing message",
+  "expected": [
+   "missing:T2"
+  ]
+ },
+ "evaluation/traces/base-07__delete-T3.jsonl": {
+  "base": "base-07",
+  "operator": "delete-T3",
+  "category": "missing message",
+  "expected": [
+   "missing:T3"
+  ]
+ },
+ "evaluation/traces/base-07__delete-T4.jsonl": {
+  "base": "base-07",
+  "operator": "delete-T4",
+  "category": "missing message",
+  "expected": [
+   "missing:T4"
+  ]
+ },
+ "evaluation/traces/base-07__delete-T5.jsonl": {
+  "base": "base-07",
+  "operator": "delete-T5",
+  "category": "missing message",
+  "expected": [
+   "missing:T5"
+  ]
+ },
+ "evaluation/traces/base-07__swap-T1-T2.jsonl": {
+  "base": "base-07",
+  "operator": "swap-T1-T2",
+  "category": "wrong order",
+  "expected": [
+   "order:T1<T2"
+  ]
+ },
+ "evaluation/traces/base-07__swap-T2-T3.jsonl": {
+  "base": "base-07",
+  "operator": "swap-T2-T3",
+  "category": "wrong order",
+  "expected": [
+   "order:T2<T3"
+  ]
+ },
+ "evaluation/traces/base-07__swap-T3-T4.jsonl": {
+  "base": "base-07",
+  "operator": "swap-T3-T4",
+  "category": "wrong order",
+  "expected": [
+   "order:T3<T4"
+  ]
+ },
+ "evaluation/traces/base-07__swap-T4-T5.jsonl": {
+  "base": "base-07",
+  "operator": "swap-T4-T5",
+  "category": "wrong order",
+  "expected": [
+   "order:T4<T5"
+  ]
+ },
+ "evaluation/traces/base-07__replay-T3.jsonl": {
+  "base": "base-07",
+  "operator": "replay-T3",
+  "category": "extra message",
+  "expected": [
+   "unexpected:duplicate:Callback"
+  ]
+ },
+ "evaluation/traces/base-07__replay-T4.jsonl": {
+  "base": "base-07",
+  "operator": "replay-T4",
+  "category": "extra message",
+  "expected": [
+   "unexpected:duplicate:TokenRequest"
+  ]
+ },
+ "evaluation/traces/base-07__insert-error.jsonl": {
+  "base": "base-07",
+  "operator": "insert-error",
+  "category": "extra message",
+  "expected": [
+   "unexpected:Error"
+  ]
+ },
+ "evaluation/traces/base-07__insert-anomalous.jsonl": {
+  "base": "base-07",
+  "operator": "insert-anomalous",
+  "category": "extra message",
+  "expected": [
+   "unexpected:anomalous"
+  ]
+ },
+ "evaluation/traces/base-07__tamper-T3-state.jsonl": {
+  "base": "base-07",
+  "operator": "tamper-T3-state",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C3",
+   "constraint:C7"
+  ]
+ },
+ "evaluation/traces/base-07__tamper-T2-state.jsonl": {
+  "base": "base-07",
+  "operator": "tamper-T2-state",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C2"
+  ]
+ },
+ "evaluation/traces/base-07__tamper-T1-redirect.jsonl": {
+  "base": "base-07",
+  "operator": "tamper-T1-redirect",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C1",
+   "constraint:C6"
+  ]
+ },
+ "evaluation/traces/base-07__tamper-T4-redirect.jsonl": {
+  "base": "base-07",
+  "operator": "tamper-T4-redirect",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C6"
+  ]
+ },
+ "evaluation/traces/base-07__tamper-T3-code.jsonl": {
+  "base": "base-07",
+  "operator": "tamper-T3-code",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C4",
+   "constraint:C5"
+  ]
+ },
+ "evaluation/traces/base-07__tamper-T4-code.jsonl": {
+  "base": "base-07",
+  "operator": "tamper-T4-code",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C5"
+  ]
+ },
+ "evaluation/traces/base-07__tamper-T1-response_type.jsonl": {
+  "base": "base-07",
+  "operator": "tamper-T1-response_type",
+  "category": "wrong value",
+  "expected": [
+   "value:T1.response_type"
+  ]
+ },
+ "evaluation/traces/base-07__tamper-T5-token_type.jsonl": {
+  "base": "base-07",
+  "operator": "tamper-T5-token_type",
+  "category": "wrong value",
+  "expected": [
+   "value:T5.token_type"
+  ]
+ },
+ "evaluation/traces/base-07__tamper-T5-cache.jsonl": {
+  "base": "base-07",
+  "operator": "tamper-T5-cache",
+  "category": "wrong value",
+  "expected": [
+   "value:T5.Cache-Control"
+  ]
+ },
+ "evaluation/traces/base-07__drop-T5-pragma.jsonl": {
+  "base": "base-07",
+  "operator": "drop-T5-pragma",
+  "category": "missing field",
+  "expected": [
+   "field:T5.Pragma"
+  ]
+ },
+ "evaluation/traces/base-07__drop-T1-state.jsonl": {
+  "base": "base-07",
+  "operator": "drop-T1-state",
+  "category": "missing field",
+  "expected": [
+   "field:T1.state"
+  ]
+ },
+ "evaluation/traces/base-07__drop-T4-authorization.jsonl": {
+  "base": "base-07",
+  "operator": "drop-T4-authorization",
+  "category": "missing field",
+  "expected": [
+   "field:T4.Authorization"
+  ]
+ },
+ "evaluation/traces/base-07__drop-T5-id_token.jsonl": {
+  "base": "base-07",
+  "operator": "drop-T5-id_token",
+  "category": "missing field",
+  "expected": [
+   "field:T5.id_token"
+  ]
+ },
+ "evaluation/traces/base-07__move-T4-code-query.jsonl": {
+  "base": "base-07",
+  "operator": "move-T4-code-query",
+  "category": "wrong location",
+  "expected": [
+   "location:T4.code"
+  ]
+ },
+ "evaluation/traces/base-08__none.jsonl": {
+  "base": "base-08",
+  "operator": "none",
+  "category": "conforming",
+  "expected": []
+ },
+ "evaluation/traces/base-08__delete-T1.jsonl": {
+  "base": "base-08",
+  "operator": "delete-T1",
+  "category": "missing message",
+  "expected": [
+   "missing:T1"
+  ]
+ },
+ "evaluation/traces/base-08__delete-T2.jsonl": {
+  "base": "base-08",
+  "operator": "delete-T2",
+  "category": "missing message",
+  "expected": [
+   "missing:T2"
+  ]
+ },
+ "evaluation/traces/base-08__delete-T3.jsonl": {
+  "base": "base-08",
+  "operator": "delete-T3",
+  "category": "missing message",
+  "expected": [
+   "missing:T3"
+  ]
+ },
+ "evaluation/traces/base-08__delete-T4.jsonl": {
+  "base": "base-08",
+  "operator": "delete-T4",
+  "category": "missing message",
+  "expected": [
+   "missing:T4"
+  ]
+ },
+ "evaluation/traces/base-08__delete-T5.jsonl": {
+  "base": "base-08",
+  "operator": "delete-T5",
+  "category": "missing message",
+  "expected": [
+   "missing:T5"
+  ]
+ },
+ "evaluation/traces/base-08__swap-T1-T2.jsonl": {
+  "base": "base-08",
+  "operator": "swap-T1-T2",
+  "category": "wrong order",
+  "expected": [
+   "order:T1<T2"
+  ]
+ },
+ "evaluation/traces/base-08__swap-T2-T3.jsonl": {
+  "base": "base-08",
+  "operator": "swap-T2-T3",
+  "category": "wrong order",
+  "expected": [
+   "order:T2<T3"
+  ]
+ },
+ "evaluation/traces/base-08__swap-T3-T4.jsonl": {
+  "base": "base-08",
+  "operator": "swap-T3-T4",
+  "category": "wrong order",
+  "expected": [
+   "order:T3<T4"
+  ]
+ },
+ "evaluation/traces/base-08__swap-T4-T5.jsonl": {
+  "base": "base-08",
+  "operator": "swap-T4-T5",
+  "category": "wrong order",
+  "expected": [
+   "order:T4<T5"
+  ]
+ },
+ "evaluation/traces/base-08__replay-T3.jsonl": {
+  "base": "base-08",
+  "operator": "replay-T3",
+  "category": "extra message",
+  "expected": [
+   "unexpected:duplicate:Callback"
+  ]
+ },
+ "evaluation/traces/base-08__replay-T4.jsonl": {
+  "base": "base-08",
+  "operator": "replay-T4",
+  "category": "extra message",
+  "expected": [
+   "unexpected:duplicate:TokenRequest"
+  ]
+ },
+ "evaluation/traces/base-08__insert-error.jsonl": {
+  "base": "base-08",
+  "operator": "insert-error",
+  "category": "extra message",
+  "expected": [
+   "unexpected:Error"
+  ]
+ },
+ "evaluation/traces/base-08__insert-anomalous.jsonl": {
+  "base": "base-08",
+  "operator": "insert-anomalous",
+  "category": "extra message",
+  "expected": [
+   "unexpected:anomalous"
+  ]
+ },
+ "evaluation/traces/base-08__tamper-T3-state.jsonl": {
+  "base": "base-08",
+  "operator": "tamper-T3-state",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C3",
+   "constraint:C7"
+  ]
+ },
+ "evaluation/traces/base-08__tamper-T2-state.jsonl": {
+  "base": "base-08",
+  "operator": "tamper-T2-state",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C2"
+  ]
+ },
+ "evaluation/traces/base-08__tamper-T1-redirect.jsonl": {
+  "base": "base-08",
+  "operator": "tamper-T1-redirect",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C1",
+   "constraint:C6"
+  ]
+ },
+ "evaluation/traces/base-08__tamper-T4-redirect.jsonl": {
+  "base": "base-08",
+  "operator": "tamper-T4-redirect",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C6"
+  ]
+ },
+ "evaluation/traces/base-08__tamper-T3-code.jsonl": {
+  "base": "base-08",
+  "operator": "tamper-T3-code",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C4",
+   "constraint:C5"
+  ]
+ },
+ "evaluation/traces/base-08__tamper-T4-code.jsonl": {
+  "base": "base-08",
+  "operator": "tamper-T4-code",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C5"
+  ]
+ },
+ "evaluation/traces/base-08__tamper-T1-response_type.jsonl": {
+  "base": "base-08",
+  "operator": "tamper-T1-response_type",
+  "category": "wrong value",
+  "expected": [
+   "value:T1.response_type"
+  ]
+ },
+ "evaluation/traces/base-08__tamper-T5-token_type.jsonl": {
+  "base": "base-08",
+  "operator": "tamper-T5-token_type",
+  "category": "wrong value",
+  "expected": [
+   "value:T5.token_type"
+  ]
+ },
+ "evaluation/traces/base-08__tamper-T5-cache.jsonl": {
+  "base": "base-08",
+  "operator": "tamper-T5-cache",
+  "category": "wrong value",
+  "expected": [
+   "value:T5.Cache-Control"
+  ]
+ },
+ "evaluation/traces/base-08__drop-T5-pragma.jsonl": {
+  "base": "base-08",
+  "operator": "drop-T5-pragma",
+  "category": "missing field",
+  "expected": [
+   "field:T5.Pragma"
+  ]
+ },
+ "evaluation/traces/base-08__drop-T1-state.jsonl": {
+  "base": "base-08",
+  "operator": "drop-T1-state",
+  "category": "missing field",
+  "expected": [
+   "field:T1.state"
+  ]
+ },
+ "evaluation/traces/base-08__drop-T4-authorization.jsonl": {
+  "base": "base-08",
+  "operator": "drop-T4-authorization",
+  "category": "missing field",
+  "expected": [
+   "field:T4.Authorization"
+  ]
+ },
+ "evaluation/traces/base-08__drop-T5-id_token.jsonl": {
+  "base": "base-08",
+  "operator": "drop-T5-id_token",
+  "category": "missing field",
+  "expected": [
+   "field:T5.id_token"
+  ]
+ },
+ "evaluation/traces/base-08__move-T4-code-query.jsonl": {
+  "base": "base-08",
+  "operator": "move-T4-code-query",
+  "category": "wrong location",
+  "expected": [
+   "location:T4.code"
+  ]
+ },
+ "evaluation/traces/base-09__none.jsonl": {
+  "base": "base-09",
+  "operator": "none",
+  "category": "conforming",
+  "expected": []
+ },
+ "evaluation/traces/base-09__delete-T1.jsonl": {
+  "base": "base-09",
+  "operator": "delete-T1",
+  "category": "missing message",
+  "expected": [
+   "missing:T1"
+  ]
+ },
+ "evaluation/traces/base-09__delete-T2.jsonl": {
+  "base": "base-09",
+  "operator": "delete-T2",
+  "category": "missing message",
+  "expected": [
+   "missing:T2"
+  ]
+ },
+ "evaluation/traces/base-09__delete-T3.jsonl": {
+  "base": "base-09",
+  "operator": "delete-T3",
+  "category": "missing message",
+  "expected": [
+   "missing:T3"
+  ]
+ },
+ "evaluation/traces/base-09__delete-T4.jsonl": {
+  "base": "base-09",
+  "operator": "delete-T4",
+  "category": "missing message",
+  "expected": [
+   "missing:T4"
+  ]
+ },
+ "evaluation/traces/base-09__delete-T5.jsonl": {
+  "base": "base-09",
+  "operator": "delete-T5",
+  "category": "missing message",
+  "expected": [
+   "missing:T5"
+  ]
+ },
+ "evaluation/traces/base-09__swap-T1-T2.jsonl": {
+  "base": "base-09",
+  "operator": "swap-T1-T2",
+  "category": "wrong order",
+  "expected": [
+   "order:T1<T2"
+  ]
+ },
+ "evaluation/traces/base-09__swap-T2-T3.jsonl": {
+  "base": "base-09",
+  "operator": "swap-T2-T3",
+  "category": "wrong order",
+  "expected": [
+   "order:T2<T3"
+  ]
+ },
+ "evaluation/traces/base-09__swap-T3-T4.jsonl": {
+  "base": "base-09",
+  "operator": "swap-T3-T4",
+  "category": "wrong order",
+  "expected": [
+   "order:T3<T4"
+  ]
+ },
+ "evaluation/traces/base-09__swap-T4-T5.jsonl": {
+  "base": "base-09",
+  "operator": "swap-T4-T5",
+  "category": "wrong order",
+  "expected": [
+   "order:T4<T5"
+  ]
+ },
+ "evaluation/traces/base-09__replay-T3.jsonl": {
+  "base": "base-09",
+  "operator": "replay-T3",
+  "category": "extra message",
+  "expected": [
+   "unexpected:duplicate:Callback"
+  ]
+ },
+ "evaluation/traces/base-09__replay-T4.jsonl": {
+  "base": "base-09",
+  "operator": "replay-T4",
+  "category": "extra message",
+  "expected": [
+   "unexpected:duplicate:TokenRequest"
+  ]
+ },
+ "evaluation/traces/base-09__insert-error.jsonl": {
+  "base": "base-09",
+  "operator": "insert-error",
+  "category": "extra message",
+  "expected": [
+   "unexpected:Error"
+  ]
+ },
+ "evaluation/traces/base-09__insert-anomalous.jsonl": {
+  "base": "base-09",
+  "operator": "insert-anomalous",
+  "category": "extra message",
+  "expected": [
+   "unexpected:anomalous"
+  ]
+ },
+ "evaluation/traces/base-09__tamper-T3-state.jsonl": {
+  "base": "base-09",
+  "operator": "tamper-T3-state",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C3",
+   "constraint:C7"
+  ]
+ },
+ "evaluation/traces/base-09__tamper-T2-state.jsonl": {
+  "base": "base-09",
+  "operator": "tamper-T2-state",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C2"
+  ]
+ },
+ "evaluation/traces/base-09__tamper-T1-redirect.jsonl": {
+  "base": "base-09",
+  "operator": "tamper-T1-redirect",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C1",
+   "constraint:C6"
+  ]
+ },
+ "evaluation/traces/base-09__tamper-T4-redirect.jsonl": {
+  "base": "base-09",
+  "operator": "tamper-T4-redirect",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C6"
+  ]
+ },
+ "evaluation/traces/base-09__tamper-T3-code.jsonl": {
+  "base": "base-09",
+  "operator": "tamper-T3-code",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C4",
+   "constraint:C5"
+  ]
+ },
+ "evaluation/traces/base-09__tamper-T4-code.jsonl": {
+  "base": "base-09",
+  "operator": "tamper-T4-code",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C5"
+  ]
+ },
+ "evaluation/traces/base-09__tamper-T1-response_type.jsonl": {
+  "base": "base-09",
+  "operator": "tamper-T1-response_type",
+  "category": "wrong value",
+  "expected": [
+   "value:T1.response_type"
+  ]
+ },
+ "evaluation/traces/base-09__tamper-T5-token_type.jsonl": {
+  "base": "base-09",
+  "operator": "tamper-T5-token_type",
+  "category": "wrong value",
+  "expected": [
+   "value:T5.token_type"
+  ]
+ },
+ "evaluation/traces/base-09__tamper-T5-cache.jsonl": {
+  "base": "base-09",
+  "operator": "tamper-T5-cache",
+  "category": "wrong value",
+  "expected": [
+   "value:T5.Cache-Control"
+  ]
+ },
+ "evaluation/traces/base-09__drop-T5-pragma.jsonl": {
+  "base": "base-09",
+  "operator": "drop-T5-pragma",
+  "category": "missing field",
+  "expected": [
+   "field:T5.Pragma"
+  ]
+ },
+ "evaluation/traces/base-09__drop-T1-state.jsonl": {
+  "base": "base-09",
+  "operator": "drop-T1-state",
+  "category": "missing field",
+  "expected": [
+   "field:T1.state"
+  ]
+ },
+ "evaluation/traces/base-09__drop-T4-authorization.jsonl": {
+  "base": "base-09",
+  "operator": "drop-T4-authorization",
+  "category": "missing field",
+  "expected": [
+   "field:T4.Authorization"
+  ]
+ },
+ "evaluation/traces/base-09__drop-T5-id_token.jsonl": {
+  "base": "base-09",
+  "operator": "drop-T5-id_token",
+  "category": "missing field",
+  "expected": [
+   "field:T5.id_token"
+  ]
+ },
+ "evaluation/traces/base-09__move-T4-code-query.jsonl": {
+  "base": "base-09",
+  "operator": "move-T4-code-query",
+  "category": "wrong location",
+  "expected": [
+   "location:T4.code"
+  ]
+ },
+ "evaluation/traces/base-10__none.jsonl": {
+  "base": "base-10",
+  "operator": "none",
+  "category": "conforming",
+  "expected": []
+ },
+ "evaluation/traces/base-10__delete-T1.jsonl": {
+  "base": "base-10",
+  "operator": "delete-T1",
+  "category": "missing message",
+  "expected": [
+   "missing:T1"
+  ]
+ },
+ "evaluation/traces/base-10__delete-T2.jsonl": {
+  "base": "base-10",
+  "operator": "delete-T2",
+  "category": "missing message",
+  "expected": [
+   "missing:T2"
+  ]
+ },
+ "evaluation/traces/base-10__delete-T3.jsonl": {
+  "base": "base-10",
+  "operator": "delete-T3",
+  "category": "missing message",
+  "expected": [
+   "missing:T3"
+  ]
+ },
+ "evaluation/traces/base-10__delete-T4.jsonl": {
+  "base": "base-10",
+  "operator": "delete-T4",
+  "category": "missing message",
+  "expected": [
+   "missing:T4"
+  ]
+ },
+ "evaluation/traces/base-10__delete-T5.jsonl": {
+  "base": "base-10",
+  "operator": "delete-T5",
+  "category": "missing message",
+  "expected": [
+   "missing:T5"
+  ]
+ },
+ "evaluation/traces/base-10__swap-T1-T2.jsonl": {
+  "base": "base-10",
+  "operator": "swap-T1-T2",
+  "category": "wrong order",
+  "expected": [
+   "order:T1<T2"
+  ]
+ },
+ "evaluation/traces/base-10__swap-T2-T3.jsonl": {
+  "base": "base-10",
+  "operator": "swap-T2-T3",
+  "category": "wrong order",
+  "expected": [
+   "order:T2<T3"
+  ]
+ },
+ "evaluation/traces/base-10__swap-T3-T4.jsonl": {
+  "base": "base-10",
+  "operator": "swap-T3-T4",
+  "category": "wrong order",
+  "expected": [
+   "order:T3<T4"
+  ]
+ },
+ "evaluation/traces/base-10__swap-T4-T5.jsonl": {
+  "base": "base-10",
+  "operator": "swap-T4-T5",
+  "category": "wrong order",
+  "expected": [
+   "order:T4<T5"
+  ]
+ },
+ "evaluation/traces/base-10__replay-T3.jsonl": {
+  "base": "base-10",
+  "operator": "replay-T3",
+  "category": "extra message",
+  "expected": [
+   "unexpected:duplicate:Callback"
+  ]
+ },
+ "evaluation/traces/base-10__replay-T4.jsonl": {
+  "base": "base-10",
+  "operator": "replay-T4",
+  "category": "extra message",
+  "expected": [
+   "unexpected:duplicate:TokenRequest"
+  ]
+ },
+ "evaluation/traces/base-10__insert-error.jsonl": {
+  "base": "base-10",
+  "operator": "insert-error",
+  "category": "extra message",
+  "expected": [
+   "unexpected:Error"
+  ]
+ },
+ "evaluation/traces/base-10__insert-anomalous.jsonl": {
+  "base": "base-10",
+  "operator": "insert-anomalous",
+  "category": "extra message",
+  "expected": [
+   "unexpected:anomalous"
+  ]
+ },
+ "evaluation/traces/base-10__tamper-T3-state.jsonl": {
+  "base": "base-10",
+  "operator": "tamper-T3-state",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C3",
+   "constraint:C7"
+  ]
+ },
+ "evaluation/traces/base-10__tamper-T2-state.jsonl": {
+  "base": "base-10",
+  "operator": "tamper-T2-state",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C2"
+  ]
+ },
+ "evaluation/traces/base-10__tamper-T1-redirect.jsonl": {
+  "base": "base-10",
+  "operator": "tamper-T1-redirect",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C1",
+   "constraint:C6"
+  ]
+ },
+ "evaluation/traces/base-10__tamper-T4-redirect.jsonl": {
+  "base": "base-10",
+  "operator": "tamper-T4-redirect",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C6"
+  ]
+ },
+ "evaluation/traces/base-10__tamper-T3-code.jsonl": {
+  "base": "base-10",
+  "operator": "tamper-T3-code",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C4",
+   "constraint:C5"
+  ]
+ },
+ "evaluation/traces/base-10__tamper-T4-code.jsonl": {
+  "base": "base-10",
+  "operator": "tamper-T4-code",
+  "category": "wrong value",
+  "expected": [
+   "constraint:C5"
+  ]
+ },
+ "evaluation/traces/base-10__tamper-T1-response_type.jsonl": {
+  "base": "base-10",
+  "operator": "tamper-T1-response_type",
+  "category": "wrong value",
+  "expected": [
+   "value:T1.response_type"
+  ]
+ },
+ "evaluation/traces/base-10__tamper-T5-token_type.jsonl": {
+  "base": "base-10",
+  "operator": "tamper-T5-token_type",
+  "category": "wrong value",
+  "expected": [
+   "value:T5.token_type"
+  ]
+ },
+ "evaluation/traces/base-10__tamper-T5-cache.jsonl": {
+  "base": "base-10",
+  "operator": "tamper-T5-cache",
+  "category": "wrong value",
+  "expected": [
+   "value:T5.Cache-Control"
+  ]
+ },
+ "evaluation/traces/base-10__drop-T5-pragma.jsonl": {
+  "base": "base-10",
+  "operator": "drop-T5-pragma",
+  "category": "missing field",
+  "expected": [
+   "field:T5.Pragma"
+  ]
+ },
+ "evaluation/traces/base-10__drop-T1-state.jsonl": {
+  "base": "base-10",
+  "operator": "drop-T1-state",
+  "category": "missing field",
+  "expected": [
+   "field:T1.state"
+  ]
+ },
+ "evaluation/traces/base-10__drop-T4-authorization.jsonl": {
+  "base": "base-10",
+  "operator": "drop-T4-authorization",
+  "category": "missing field",
+  "expected": [
+   "field:T4.Authorization"
+  ]
+ },
+ "evaluation/traces/base-10__drop-T5-id_token.jsonl": {
+  "base": "base-10",
+  "operator": "drop-T5-id_token",
+  "category": "missing field",
+  "expected": [
+   "field:T5.id_token"
+  ]
+ },
+ "evaluation/traces/base-10__move-T4-code-query.jsonl": {
+  "base": "base-10",
+  "operator": "move-T4-code-query",
+  "category": "wrong location",
+  "expected": [
+   "location:T4.code"
+  ]
+ },
+ "evaluation/traces/base-01__limit-two-logins.jsonl": {
+  "base": "base-01",
+  "operator": "limit-two-logins",
+  "category": "legitimate variant",
+  "expected": []
+ },
+ "evaluation/traces/base-01__limit-reload-auth.jsonl": {
+  "base": "base-01",
+  "operator": "limit-reload-auth",
+  "category": "legitimate variant",
+  "expected": []
+ },
+ "evaluation/traces/base-01__limit-idtoken-nonce.jsonl": {
+  "base": "base-01",
+  "operator": "limit-idtoken-nonce",
+  "category": "deviation inside a token",
+  "expected": [
+   "nonce-mismatch"
+  ]
+ },
+ "evaluation/traces/base-02__limit-two-logins.jsonl": {
+  "base": "base-02",
+  "operator": "limit-two-logins",
+  "category": "legitimate variant",
+  "expected": []
+ },
+ "evaluation/traces/base-02__limit-reload-auth.jsonl": {
+  "base": "base-02",
+  "operator": "limit-reload-auth",
+  "category": "legitimate variant",
+  "expected": []
+ },
+ "evaluation/traces/base-02__limit-idtoken-nonce.jsonl": {
+  "base": "base-02",
+  "operator": "limit-idtoken-nonce",
+  "category": "deviation inside a token",
+  "expected": [
+   "nonce-mismatch"
+  ]
+ },
+ "evaluation/traces/base-03__limit-two-logins.jsonl": {
+  "base": "base-03",
+  "operator": "limit-two-logins",
+  "category": "legitimate variant",
+  "expected": []
+ },
+ "evaluation/traces/base-03__limit-reload-auth.jsonl": {
+  "base": "base-03",
+  "operator": "limit-reload-auth",
+  "category": "legitimate variant",
+  "expected": []
+ },
+ "evaluation/traces/base-03__limit-idtoken-nonce.jsonl": {
+  "base": "base-03",
+  "operator": "limit-idtoken-nonce",
+  "category": "deviation inside a token",
+  "expected": [
+   "nonce-mismatch"
+  ]
+ },
+ "evaluation/traces/base-04__limit-two-logins.jsonl": {
+  "base": "base-04",
+  "operator": "limit-two-logins",
+  "category": "legitimate variant",
+  "expected": []
+ },
+ "evaluation/traces/base-04__limit-reload-auth.jsonl": {
+  "base": "base-04",
+  "operator": "limit-reload-auth",
+  "category": "legitimate variant",
+  "expected": []
+ },
+ "evaluation/traces/base-04__limit-idtoken-nonce.jsonl": {
+  "base": "base-04",
+  "operator": "limit-idtoken-nonce",
+  "category": "deviation inside a token",
+  "expected": [
+   "nonce-mismatch"
+  ]
+ },
+ "evaluation/traces/base-05__limit-two-logins.jsonl": {
+  "base": "base-05",
+  "operator": "limit-two-logins",
+  "category": "legitimate variant",
+  "expected": []
+ },
+ "evaluation/traces/base-05__limit-reload-auth.jsonl": {
+  "base": "base-05",
+  "operator": "limit-reload-auth",
+  "category": "legitimate variant",
+  "expected": []
+ },
+ "evaluation/traces/base-05__limit-idtoken-nonce.jsonl": {
+  "base": "base-05",
+  "operator": "limit-idtoken-nonce",
+  "category": "deviation inside a token",
+  "expected": [
+   "nonce-mismatch"
+  ]
+ },
+ "evaluation/traces/base-06__limit-two-logins.jsonl": {
+  "base": "base-06",
+  "operator": "limit-two-logins",
+  "category": "legitimate variant",
+  "expected": []
+ },
+ "evaluation/traces/base-06__limit-reload-auth.jsonl": {
+  "base": "base-06",
+  "operator": "limit-reload-auth",
+  "category": "legitimate variant",
+  "expected": []
+ },
+ "evaluation/traces/base-06__limit-idtoken-nonce.jsonl": {
+  "base": "base-06",
+  "operator": "limit-idtoken-nonce",
+  "category": "deviation inside a token",
+  "expected": [
+   "nonce-mismatch"
+  ]
+ },
+ "evaluation/traces/base-07__limit-two-logins.jsonl": {
+  "base": "base-07",
+  "operator": "limit-two-logins",
+  "category": "legitimate variant",
+  "expected": []
+ },
+ "evaluation/traces/base-07__limit-reload-auth.jsonl": {
+  "base": "base-07",
+  "operator": "limit-reload-auth",
+  "category": "legitimate variant",
+  "expected": []
+ },
+ "evaluation/traces/base-07__limit-idtoken-nonce.jsonl": {
+  "base": "base-07",
+  "operator": "limit-idtoken-nonce",
+  "category": "deviation inside a token",
+  "expected": [
+   "nonce-mismatch"
+  ]
+ },
+ "evaluation/traces/base-08__limit-two-logins.jsonl": {
+  "base": "base-08",
+  "operator": "limit-two-logins",
+  "category": "legitimate variant",
+  "expected": []
+ },
+ "evaluation/traces/base-08__limit-reload-auth.jsonl": {
+  "base": "base-08",
+  "operator": "limit-reload-auth",
+  "category": "legitimate variant",
+  "expected": []
+ },
+ "evaluation/traces/base-08__limit-idtoken-nonce.jsonl": {
+  "base": "base-08",
+  "operator": "limit-idtoken-nonce",
+  "category": "deviation inside a token",
+  "expected": [
+   "nonce-mismatch"
+  ]
+ },
+ "evaluation/traces/base-09__limit-two-logins.jsonl": {
+  "base": "base-09",
+  "operator": "limit-two-logins",
+  "category": "legitimate variant",
+  "expected": []
+ },
+ "evaluation/traces/base-09__limit-reload-auth.jsonl": {
+  "base": "base-09",
+  "operator": "limit-reload-auth",
+  "category": "legitimate variant",
+  "expected": []
+ },
+ "evaluation/traces/base-09__limit-idtoken-nonce.jsonl": {
+  "base": "base-09",
+  "operator": "limit-idtoken-nonce",
+  "category": "deviation inside a token",
+  "expected": [
+   "nonce-mismatch"
+  ]
+ },
+ "evaluation/traces/base-10__limit-two-logins.jsonl": {
+  "base": "base-10",
+  "operator": "limit-two-logins",
+  "category": "legitimate variant",
+  "expected": []
+ },
+ "evaluation/traces/base-10__limit-reload-auth.jsonl": {
+  "base": "base-10",
+  "operator": "limit-reload-auth",
+  "category": "legitimate variant",
+  "expected": []
+ },
+ "evaluation/traces/base-10__limit-idtoken-nonce.jsonl": {
+  "base": "base-10",
+  "operator": "limit-idtoken-nonce",
+  "category": "deviation inside a token",
+  "expected": [
+   "nonce-mismatch"
+  ]
+ },
+ "runs/conforming/events.jsonl": {
+  "base": "conforming",
+  "operator": "live",
+  "category": "conforming",
+  "expected": []
+ },
+ "runs/state-checked/events.jsonl": {
+  "base": "state-checked",
+  "operator": "live",
+  "category": "tampered state, Client rejects",
+  "expected": [
+   "constraint:C3",
+   "missing:T4",
+   "missing:T5",
+   "unexpected:Error"
+  ]
+ },
+ "runs/csrf/events.jsonl": {
+  "base": "csrf",
+  "operator": "live",
+  "category": "tampered state, Client accepts",
+  "expected": [
+   "constraint:C3",
+   "constraint:C7"
+  ]
+ },
+ "runs/redirect-strict/events.jsonl": {
+  "base": "redirect-strict",
+  "operator": "live",
+  "category": "unregistered redirect_uri, strict AS",
+  "expected": [
+   "constraint:C1",
+   "missing:T2",
+   "missing:T3",
+   "missing:T4",
+   "missing:T5",
+   "unexpected:Error"
+  ]
+ },
+ "runs/redirect-lax/events.jsonl": {
+  "base": "redirect-lax",
+  "operator": "live",
+  "category": "unregistered redirect_uri, wildcard AS",
+  "expected": [
+   "constraint:C1",
+   "missing:T3",
+   "missing:T4",
+   "missing:T5"
+  ]
+ },
+ "runs/client-secret-post/events.jsonl": {
+  "base": "client-secret-post",
+  "operator": "live",
+  "category": "client credentials in the body",
+  "expected": [
+   "field:T4.Authorization",
+   "malformed:T4"
+  ]
+ }
+}

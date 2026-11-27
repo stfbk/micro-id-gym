@@ -54,6 +54,7 @@ The instructions to use the frontend components are available at the following l
 - [MSC Logger 2 (implements the paper pipeline and the automated conformance check)](./frontend/msc-logger-2/README.md)
 - [MSC Drawer user study: data and analysis](./docs/msc-drawer-user-study/README.md)
 - [Conformance check with a frozen model on Dex](./docs/msc-drawer-conformance-dex/README.md)
+- [Conformance check on Keycloak](./docs/msc-drawer-conformance-keycloak/README.md)
 
 **STIX Visualizer:**
 - [Webapp](./docs/stix.md)

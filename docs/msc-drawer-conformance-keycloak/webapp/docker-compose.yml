@@ -1,0 +1,14 @@
+# MSC Drawer web app (unchanged, from stfbk/micro-id-gym at commit 976043a) with its MongoDB.
+# Start: docker compose up -d --build     Open: http://localhost:5001  (session = sessionId in the logger config)
+services:
+  mongo:
+    image: mongo:4.4
+  msc-drawer:
+    build:
+      context: ../../../frontend/msc-drawer
+      args:
+        msc_port: "5000"
+        stix_port: "8090"
+    depends_on: [mongo]
+    ports:
+      - "127.0.0.1:5001:5000"

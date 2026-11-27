@@ -1,0 +1,36 @@
+# Two instances of the MIG vulnerable Keycloak used for system S1 in the 2019 user study:
+#   idp-safe  KEYCLOAKVULN=0  http://localhost:9100   (redirect_uri validated)
+#   idp-vuln  KEYCLOAKVULN=1  http://localhost:9101   (redirect_uri not validated: S1)
+# The datasource of the original standalone.xml expects a PostgreSQL host named "db".
+x-idp: &idp
+  build:
+    context: .
+    additional_contexts:
+      vulnkeycloak: ../../../backend/idp-repository/OAuth-OIDC/keycloak/vulnKeycloak
+services:
+  db-safe:
+    image: postgres:11
+    environment: { POSTGRES_USER: admin, POSTGRES_PASSWORD: password, POSTGRES_DB: keycloak }
+  db-vuln:
+    image: postgres:11
+    environment: { POSTGRES_USER: admin, POSTGRES_PASSWORD: password, POSTGRES_DB: keycloak }
+  idp-safe:
+    <<: *idp
+    build:
+      context: .
+      additional_contexts:
+        vulnkeycloak: ../../../backend/idp-repository/OAuth-OIDC/keycloak/vulnKeycloak
+      args: { keycloakvuln: "0", port: "9100" }
+    links: ["db-safe:db"]
+    depends_on: [db-safe]
+    ports: ["127.0.0.1:9100:9100"]
+  idp-vuln:
+    <<: *idp
+    build:
+      context: .
+      additional_contexts:
+        vulnkeycloak: ../../../backend/idp-repository/OAuth-OIDC/keycloak/vulnKeycloak
+      args: { keycloakvuln: "1", port: "9101" }
+    links: ["db-vuln:db"]
+    depends_on: [db-vuln]
+    ports: ["127.0.0.1:9101:9101"]

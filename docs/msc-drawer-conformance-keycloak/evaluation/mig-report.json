@@ -1,0 +1,132 @@
+{
+ "mig-base-safe-1": [],
+ "mig-base-safe-2": [],
+ "mig-base-safe-3": [],
+ "mig-base-safe-4": [],
+ "mig-base-safe-5": [],
+ "mig-base-vuln-1": [],
+ "mig-base-vuln-2": [],
+ "mig-base-vuln-3": [],
+ "mig-base-vuln-4": [],
+ "mig-base-vuln-5": [],
+ "mig-s1-attack-safe-1": [
+  "constraint:C1",
+  "missing:T2",
+  "missing:T3",
+  "missing:T4",
+  "missing:T5",
+  "unexpected:Error"
+ ],
+ "mig-s1-attack-safe-2": [
+  "constraint:C1",
+  "missing:T2",
+  "missing:T3",
+  "missing:T4",
+  "missing:T5",
+  "unexpected:Error"
+ ],
+ "mig-s1-attack-safe-3": [
+  "constraint:C1",
+  "missing:T2",
+  "missing:T3",
+  "missing:T4",
+  "missing:T5",
+  "unexpected:Error"
+ ],
+ "mig-s1-attack-safe-4": [
+  "constraint:C1",
+  "missing:T2",
+  "missing:T3",
+  "missing:T4",
+  "missing:T5",
+  "unexpected:Error"
+ ],
+ "mig-s1-attack-safe-5": [
+  "constraint:C1",
+  "missing:T2",
+  "missing:T3",
+  "missing:T4",
+  "missing:T5",
+  "unexpected:Error"
+ ],
+ "mig-s1-attack-vuln-1": [
+  "constraint:C1",
+  "missing:T3",
+  "missing:T4",
+  "missing:T5"
+ ],
+ "mig-s1-attack-vuln-2": [
+  "constraint:C1",
+  "missing:T3",
+  "missing:T4",
+  "missing:T5"
+ ],
+ "mig-s1-attack-vuln-3": [
+  "constraint:C1",
+  "missing:T3",
+  "missing:T4",
+  "missing:T5"
+ ],
+ "mig-s1-attack-vuln-4": [
+  "constraint:C1",
+  "missing:T3",
+  "missing:T4",
+  "missing:T5"
+ ],
+ "mig-s1-attack-vuln-5": [
+  "constraint:C1",
+  "missing:T3",
+  "missing:T4",
+  "missing:T5"
+ ],
+ "mig-s2-attack-safe-1": [
+  "constraint:C3",
+  "missing:T4",
+  "missing:T5",
+  "unexpected:Error"
+ ],
+ "mig-s2-attack-safe-2": [
+  "constraint:C3",
+  "missing:T4",
+  "missing:T5",
+  "unexpected:Error"
+ ],
+ "mig-s2-attack-safe-3": [
+  "constraint:C3",
+  "missing:T4",
+  "missing:T5",
+  "unexpected:Error"
+ ],
+ "mig-s2-attack-safe-4": [
+  "constraint:C3",
+  "missing:T4",
+  "missing:T5",
+  "unexpected:Error"
+ ],
+ "mig-s2-attack-safe-5": [
+  "constraint:C3",
+  "missing:T4",
+  "missing:T5",
+  "unexpected:Error"
+ ],
+ "mig-s2-attack-vuln-1": [
+  "constraint:C3",
+  "constraint:C7"
+ ],
+ "mig-s2-attack-vuln-2": [
+  "constraint:C3",
+  "constraint:C7"
+ ],
+ "mig-s2-attack-vuln-3": [
+  "constraint:C3",
+  "constraint:C7"
+ ],
+ "mig-s2-attack-vuln-4": [
+  "constraint:C3",
+  "constraint:C7"
+ ],
+ "mig-s2-attack-vuln-5": [
+  "constraint:C3",
+  "constraint:C7"
+ ]
+}
