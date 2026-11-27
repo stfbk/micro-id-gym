@@ -1,0 +1,38 @@
+{
+  "protocol": "OIDC",
+  "sessionId": "example",
+  "webapp": "http://localhost:5000",
+  "eventLog": "events.jsonl",
+  "keepAnomalous": true,
+  "defaultSource": "User-Agent",
+  "listeners": { "8081": "User-Agent", "8082": "Client" },
+  "endpoints": [
+    { "actor": "AS", "host": "localhost:8080", "path": "/authorize",
+      "methods": ["GET"] },
+    { "actor": "AS", "host": "localhost:8080", "path": "/authenticate",
+      "methods": ["POST"], "contentTypes": ["application/x-www-form-urlencoded"] },
+    { "actor": "AS", "host": "localhost:8080", "path": "/token",
+      "methods": ["POST"], "contentTypes": ["application/x-www-form-urlencoded"], "requiredHeaders": ["Authorization"] },
+    { "actor": "Client", "host": "localhost:5050", "path": "/login", "methods": ["GET"] },
+    { "actor": "Client", "host": "localhost:5050", "path": "/cb", "methods": ["GET"] }
+  ],
+  "labels": [
+    { "label": "AuthRequest",   "generic": "Request",  "path": "/authorize",
+      "requiredParams": ["response_type", "client_id", "redirect_uri"] },
+    { "label": "AuthResponse",  "generic": "Response", "path": "/authenticate",
+      "requiredParams": ["code"] },
+    { "label": "AuthResponse",  "generic": "Response", "path": "/authorize",
+      "requiredParams": ["code"] },
+    { "label": "Callback",      "generic": "Request",  "path": "/cb", "requiredParams": ["code"] },
+    { "label": "TokenRequest",  "generic": "Request",  "path": "/token",
+      "requiredParams": ["grant_type", "code"] },
+    { "label": "TokenResponse", "generic": "Response", "path": "/token",
+      "requiredParams": ["access_token"] },
+    { "label": "LoginInit",     "generic": "Request",  "path": "/login" },
+    { "label": "AuthRedirect",  "generic": "Response", "path": "/login",
+      "requiredParams": ["response_type", "client_id", "redirect_uri"] }
+  ],
+  "metadata": ["response_type", "client_id", "redirect_uri", "scope", "state", "nonce", "code", "iss",
+               "session_state", "grant_type", "access_token", "id_token", "refresh_token", "token_type",
+               "expires_in", "error", "error_description", "Authorization", "Cache-Control", "Pragma"]
+}

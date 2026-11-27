@@ -1,0 +1,44 @@
+{
+  "name": "OIDC Authorization Code Flow, confidential client (client_secret_basic)",
+  "transitions": [
+    { "id": "T1", "label": "AuthRequest", "src": "User-Agent", "dst": "AS",
+      "required": ["response_type", "client_id", "redirect_uri", "scope", "state", "nonce"],
+      "values": { "response_type": "code" },
+      "locations": { "response_type": "query", "client_id": "query", "redirect_uri": "query", "state": "query" } },
+    { "id": "T2", "label": "AuthResponse", "src": "AS", "dst": "User-Agent",
+      "required": ["code", "state"],
+      "locations": { "code": "location query", "state": "location query" } },
+    { "id": "T3", "label": "Callback", "src": "User-Agent", "dst": "Client",
+      "required": ["code", "state"] },
+    { "id": "T4", "label": "TokenRequest", "src": "Client", "dst": "AS",
+      "required": ["grant_type", "code", "redirect_uri", "Authorization"],
+      "values": { "grant_type": "authorization_code" },
+      "locations": { "grant_type": "body", "code": "body", "Authorization": "header" } },
+    { "id": "T5", "label": "TokenResponse", "src": "AS", "dst": "Client",
+      "required": ["access_token", "token_type", "id_token", "Cache-Control"],
+      "values": { "token_type": "Bearer", "Cache-Control": "no-store" },
+      "locations": { "access_token": "json body" } }
+  ],
+  "auxiliary": ["LoginInit", "AuthRedirect", "Request", "Response"],
+  "caseInsensitive": ["token_type"],
+  "notes": [
+    "iss in the authorization response (RFC 9207) is not required: it is optional in RFC 6749 and OIDC Core.",
+    "token_type is compared case-insensitively, as RFC 6749 (Section 7.1) prescribes."
+  ],
+  "constraints": [
+    { "id": "C1", "type": "oneOf", "field": "T1.redirect_uri", "values": ["http://localhost:5050/cb"],
+      "description": "the redirect_uri is one of those registered for the Client" },
+    { "id": "C2", "type": "equal", "field": "T2.state", "other": "T1.state",
+      "description": "the AS returns the state sent in the authorization request" },
+    { "id": "C3", "type": "equal", "field": "T3.state", "other": "T1.state",
+      "description": "the state received by the Client equals the one it sent" },
+    { "id": "C4", "type": "equal", "field": "T3.code", "other": "T2.code",
+      "description": "the Client receives the code issued by the AS" },
+    { "id": "C5", "type": "equal", "field": "T4.code", "other": "T3.code",
+      "description": "the Client redeems the code it received" },
+    { "id": "C6", "type": "equal", "field": "T4.redirect_uri", "other": "T1.redirect_uri",
+      "description": "the token request repeats the redirect_uri of the authorization request" },
+    { "id": "C7", "type": "absentIfViolated", "transition": "T4", "violated": "C3",
+      "description": "the Client does not redeem the code after receiving a mismatching state (CSRF protection)" }
+  ]
+}

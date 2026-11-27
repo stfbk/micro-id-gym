@@ -51,6 +51,7 @@ The instructions to use the frontend components are available at the following l
 **MSC Drawer:**
 - [MSC Logger Plugin](./docs/msc-logger.md)
 - [MSC Webapp](./docs/msc-drawer.md)
+- [MSC Logger 2 (implements the paper pipeline and the automated conformance check)](./frontend/msc-logger-2/README.md)
 
 **STIX Visualizer:**
 - [Webapp](./docs/stix.md)
