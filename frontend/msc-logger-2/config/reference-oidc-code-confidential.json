@@ -15,15 +15,16 @@
       "values": { "grant_type": "authorization_code" },
       "locations": { "grant_type": "body", "code": "body", "Authorization": "header" } },
     { "id": "T5", "label": "TokenResponse", "src": "AS", "dst": "Client",
-      "required": ["access_token", "token_type", "id_token", "Cache-Control"],
-      "values": { "token_type": "Bearer", "Cache-Control": "no-store" },
+      "required": ["access_token", "token_type", "id_token", "Cache-Control", "Pragma"],
+      "values": { "token_type": "Bearer", "Cache-Control": "no-store", "Pragma": "no-cache" },
       "locations": { "access_token": "json body" } }
   ],
   "auxiliary": ["LoginInit", "AuthRedirect", "Request", "Response"],
   "caseInsensitive": ["token_type"],
   "notes": [
     "iss in the authorization response (RFC 9207) is not required: it is optional in RFC 6749 and OIDC Core.",
-    "token_type is compared case-insensitively, as RFC 6749 (Section 7.1) prescribes."
+    "token_type is compared case-insensitively, as RFC 6749 (Section 5.1) prescribes.",
+    "Cache-Control: no-store and Pragma: no-cache are both required by RFC 6749 (Section 5.1); Pragma was added after the first evaluation."
   ],
   "constraints": [
     { "id": "C1", "type": "oneOf", "field": "T1.redirect_uri", "values": ["http://localhost:5050/cb"],

@@ -3,7 +3,7 @@ Usage: python3 evaluate.py   (needs Dex up: docker compose up -d). Writes result
 import hashlib, json, os, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOOL = os.path.join(HERE, '..', '..', 'frontend', 'msc-logger-2')
-MODEL = os.path.join(TOOL, 'config', 'reference-oidc-code-confidential.json')
+MODEL = os.path.join(HERE, 'reference-model-frozen.json')   # the model as frozen before the runs
 JAVA = os.path.join(os.environ['JAVA_HOME'], 'bin', 'java')
 frozen = open(os.path.join(HERE, 'model.sha256')).read().split()[0]
 _m = json.load(open(MODEL)); _m.pop('notes', None); _m.pop('name', None)       # free text, not read by the checker

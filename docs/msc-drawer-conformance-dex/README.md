@@ -24,3 +24,5 @@ and the scripted browser `verify_flow.py`, and writes `results.md`.
 ## Result
 
 See `results.md`: all 25 runs reported exactly the expected deviations; Dex itself conforms to the model.
+
+The frozen model is in `reference-model-frozen.json`. After the runs, `Pragma: no-cache` (RFC 6749, Section 5.1) was added to the current model of MSC Logger 2; `recheck-current-model.md` shows that the 25 recorded runs give the same deviations with it.

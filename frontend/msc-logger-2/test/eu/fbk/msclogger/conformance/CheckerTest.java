@@ -38,7 +38,7 @@ public final class CheckerTest {
         r.add(ev("TokenRequest", "Client", "AS", "grant_type", "authorization_code", "body", "code", "C", "body",
                 "redirect_uri", "http://localhost:5050/cb", "body", "Authorization", "Basic ...", "header"));
         r.add(ev("TokenResponse", "AS", "Client", "access_token", "A", "json body", "token_type", "Bearer", "json body",
-                "id_token", "J", "json body", "Cache-Control", "no-store", "header"));
+                "id_token", "J", "json body", "Cache-Control", "no-store", "header", "Pragma", "no-cache", "header"));
         return r;
     }
 
@@ -101,10 +101,13 @@ public final class CheckerTest {
         expect(c, r, "malformed TokenRequest (credentials in the body) -> matched, malformed, not missing", "malformed:T4", "field:T4.Authorization");
 
         r = conforming(); set(r.get(6), "token_type", "bearer");
-        expect(c, r, "token_type compared case-insensitively (RFC 6749, 7.1)");
+        expect(c, r, "token_type compared case-insensitively (RFC 6749, 5.1)");
 
         r = conforming(); set(r.get(6), "Cache-Control", "no-cache");
         expect(c, r, "TokenResponse cacheable -> value", "value:T5.Cache-Control");
+
+        r = conforming(); ((Map<String, Object>) r.get(6).get("metadata")).remove("Pragma");
+        expect(c, r, "TokenResponse without Pragma: no-cache -> field (RFC 6749, 5.1)", "field:T5.Pragma");
 
         r = conforming(); ((Map<String, Object>) ((Map<String, Object>) r.get(5).get("metadata")).get("code")).put("location", "query");
         expect(c, r, "code in the query string of the token request -> location", "location:T4.code");
